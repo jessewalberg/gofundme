@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch Duty — Wildfire Watchers · Impact OS — GoFundMe Mission Control</title>
+  <meta name="description" content="A volunteer community keeping Northern California ahead of wildfire — radical-transparency dashboard tracking members, events, and exactly where every dollar goes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=optional" rel="stylesheet">
+  <style>
+    /* ====================================================================
+       DESIGN SYSTEM — Direction 04 · Mission Control / "Impact OS"
+       Cool slate/graphite canvas, hairline grid, mono numerals, data-viz
+       accents (green/amber/blue). Shared tokens for all 3 pages.
+       (Identical chrome + components to profile.html / fundraiser.html.)
+    ==================================================================== */
+    :root{
+      /* --- color: graphite canvas --- */
+      --c-void:#0b0e14;          /* deepest bg */
+      --c-bg:#0e1219;            /* page bg */
+      --c-panel:#141925;         /* card surface */
+      --c-panel-2:#1a2030;       /* raised surface */
+      --c-line:#252c3c;          /* hairline */
+      --c-line-soft:#1d2433;
+      --c-ink:#eef2fa;           /* primary text */
+      --c-ink-2:#aeb8cc;         /* secondary text */
+      --c-ink-3:#6e7a92;         /* muted / labels */
+      /* --- data-viz accents --- */
+      --c-green:#34e0a1;
+      --c-blue:#4d9fff;
+      --c-amber:#ffb547;
+      --c-violet:#9d7bff;
+      --c-red:#ff6b6b;
+      --c-green-dim:rgba(52,224,161,.14);
+      --c-blue-dim:rgba(77,159,255,.14);
+      --c-amber-dim:rgba(255,181,71,.14);
+
+      /* --- type --- */
+      --f-display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+      --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+      --f-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+
+      /* --- type scale (fluid) --- */
+      --t-mega:clamp(2.6rem,1.6rem + 4vw,4.6rem);
+      --t-h1:clamp(2rem,1.4rem + 2.4vw,3rem);
+      --t-h2:clamp(1.4rem,1.1rem + 1.2vw,1.9rem);
+      --t-h3:clamp(1.05rem,.95rem + .5vw,1.3rem);
+      --t-stat:clamp(1.8rem,1.3rem + 2vw,2.9rem);
+      --t-body:1rem;
+      --t-sm:.875rem;
+      --t-xs:.75rem;
+      --t-label:.69rem;
+
+      /* --- spacing scale (8px base) --- */
+      --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px;
+      --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px;
+
+      --radius:14px; --radius-sm:9px; --radius-lg:20px;
+      --maxw:1240px;
+      --grid-gap:clamp(12px,1.4vw,20px);
+      --ease:cubic-bezier(.22,.61,.36,1);
+      --ring:0 0 0 2px var(--c-bg),0 0 0 4px var(--c-blue);
+    }
+
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+    body{
+      font-family:var(--f-body);
+      color:var(--c-ink);
+      background:var(--c-bg);
+      font-size:var(--t-body);
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+      /* hairline grid texture — the "mission control" backbone */
+      background-image:
+        radial-gradient(1200px 600px at 80% -10%,rgba(77,159,255,.08),transparent 60%),
+        radial-gradient(900px 500px at -5% 5%,rgba(52,224,161,.06),transparent 55%),
+        linear-gradient(var(--c-line-soft) 1px,transparent 1px),
+        linear-gradient(90deg,var(--c-line-soft) 1px,transparent 1px);
+      background-size:auto,auto,46px 46px,46px 46px;
+      background-position:0 0,0 0,-1px -1px,-1px -1px;
+      min-height:100vh;
+    }
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+    h1,h2,h3,h4{font-family:var(--f-display);font-weight:600;line-height:1.08;letter-spacing:-.02em}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer;color:inherit;background:none;border:none}
+    ::selection{background:var(--c-green);color:var(--c-void)}
+
+    /* mono numerals helper */
+    .mono{font-family:var(--f-mono);font-feature-settings:"tnum" 1;letter-spacing:-.02em}
+    .label{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--c-ink-3)}
+
+    :focus-visible{outline:none;box-shadow:var(--ring);border-radius:6px}
+
+    .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+
+    /* ================= HEADER (shared chrome) ================= */
+    .site-head{
+      position:sticky;top:0;z-index:50;
+      background:rgba(11,14,20,.72);
+      backdrop-filter:blur(14px) saturate(140%);
+      -webkit-backdrop-filter:blur(14px) saturate(140%);
+      border-bottom:1px solid var(--c-line);
+    }
+    .head-row{display:flex;align-items:center;gap:var(--s-5);height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:1.12rem;letter-spacing:-.03em;flex:0 0 auto}
+    .brand .mark{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;
+      background:linear-gradient(135deg,var(--c-green),var(--c-blue));position:relative;overflow:hidden}
+    .brand .mark svg{width:18px;height:18px}
+    .brand b{color:var(--c-ink)}
+    .brand .gf{color:var(--c-green)}
+    .brand .os{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.18em;color:var(--c-ink-3);
+      border:1px solid var(--c-line);border-radius:5px;padding:2px 5px;margin-left:2px;align-self:center}
+    .head-nav{display:flex;align-items:center;gap:var(--s-5);margin-left:var(--s-6)}
+    .head-nav a{font-size:var(--t-sm);color:var(--c-ink-2);transition:color .2s}
+    .head-nav a:hover{color:var(--c-ink)}
+    .head-cta{margin-left:auto;display:flex;align-items:center;gap:var(--s-4)}
+    .btn{display:inline-flex;align-items:center;gap:8px;border-radius:var(--radius-sm);
+      font-family:var(--f-display);font-weight:600;font-size:var(--t-sm);padding:10px 16px;
+      transition:transform .15s var(--ease),background .2s,border-color .2s,box-shadow .2s;border:1px solid transparent}
+    .btn:active{transform:translateY(1px)}
+    .btn-ghost{color:var(--c-ink-2);border-color:var(--c-line)}
+    .btn-ghost:hover{color:var(--c-ink);border-color:var(--c-ink-3)}
+    .btn-primary{background:linear-gradient(135deg,var(--c-green),#2bbf89);color:var(--c-void);box-shadow:0 0 0 1px rgba(52,224,161,.4),0 8px 24px -10px rgba(52,224,161,.5)}
+    .btn-primary:hover{box-shadow:0 0 0 1px rgba(52,224,161,.6),0 10px 30px -8px rgba(52,224,161,.6)}
+    .head-signin{font-size:var(--t-sm);color:var(--c-ink-2)}
+    .head-signin:hover{color:var(--c-ink)}
+    @media (max-width:880px){
+      .head-nav{display:none}
+      .head-signin{display:none}
+    }
+
+    /* ================= MAIN LAYOUT ================= */
+    main{padding-block:clamp(28px,4vw,52px) var(--s-9)}
+
+    /* — system status strip — */
+    .sysbar{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap;
+      font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3);
+      padding-bottom:var(--s-5);margin-bottom:var(--s-5);border-bottom:1px solid var(--c-line)}
+    .sysbar .live{display:inline-flex;align-items:center;gap:7px;color:var(--c-green)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--c-green);box-shadow:0 0 0 0 rgba(52,224,161,.6);animation:pulse 2.2s var(--ease) infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,224,161,.5)}70%{box-shadow:0 0 0 8px rgba(52,224,161,0)}100%{box-shadow:0 0 0 0 rgba(52,224,161,0)}}
+    .sysbar .sep{color:var(--c-line)}
+    .sysbar .crumb a{color:var(--c-ink-3)}
+    .sysbar .crumb a:hover{color:var(--c-ink-2)}
+
+    /* ===== HERO = the ONE human emotional anchor over the dashboards ===== */
+    .hero{
+      position:relative;overflow:hidden;border:1px solid var(--c-line);border-radius:var(--radius-lg);
+      background:
+        radial-gradient(120% 120% at 100% 0%,rgba(77,159,255,.12),transparent 55%),
+        radial-gradient(100% 120% at 0% 100%,rgba(52,224,161,.10),transparent 50%),
+        linear-gradient(180deg,var(--c-panel),var(--c-panel-2));
+      padding:clamp(22px,3.4vw,44px);
+      display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,3vw,40px);align-items:center;
+    }
+    .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(transparent 95%,rgba(77,159,255,.05) 95%),linear-gradient(90deg,transparent 95%,rgba(77,159,255,.05) 95%);
+      background-size:28px 28px;opacity:.5;mix-blend-mode:screen}
+    .hero > *{position:relative;z-index:1}
+
+    .avatar{width:clamp(86px,9vw,118px);aspect-ratio:1;border-radius:22px;overflow:hidden;
+      border:1px solid var(--c-line);box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+    .avatar svg{display:block;width:100%;height:100%}
+
+    .hero-id .verirow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+    .hero-id h1{font-size:var(--t-h1);font-weight:700}
+    .verified{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:var(--t-xs);
+      color:var(--c-blue);background:var(--c-blue-dim);border:1px solid rgba(77,159,255,.3);
+      padding:3px 9px;border-radius:99px}
+    .verified svg{width:13px;height:13px}
+    .handle{font-family:var(--f-mono);color:var(--c-ink-3);font-size:var(--t-sm)}
+    .tagline{color:var(--c-ink-2);font-size:clamp(.95rem,.9rem + .3vw,1.12rem);margin:4px 0 10px;max-width:52ch}
+    .meta-since{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3)}
+
+    .hero-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:170px}
+    .btn-follow{background:var(--c-panel-2);border:1px solid var(--c-line);color:var(--c-ink);justify-content:center;padding:11px 18px}
+    .btn-follow:hover{border-color:var(--c-green);color:var(--c-green)}
+    .btn-follow[aria-pressed="true"]{background:var(--c-green-dim);border-color:var(--c-green);color:var(--c-green)}
+    .btn-follow[aria-pressed="true"] .plus{transform:rotate(45deg)}
+    .btn-follow .plus{transition:transform .25s var(--ease);display:inline-block}
+    .btn-share{justify-content:center;border:1px solid var(--c-line);color:var(--c-ink-2)}
+    .btn-share:hover{border-color:var(--c-ink-3);color:var(--c-ink)}
+    .followhint{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3);text-align:center}
+
+    @media (max-width:780px){
+      .hero{grid-template-columns:auto 1fr;grid-template-areas:"av id" "act act";row-gap:18px}
+      .avatar{grid-area:av}.hero-id{grid-area:id}.hero-actions{grid-area:act;min-width:0}
+      .hero-actions{flex-direction:row;flex-wrap:wrap}
+      .hero-actions .btn{flex:1 1 130px}
+      .followhint{flex-basis:100%}
+    }
+
+    /* — hero stat strip: the signature live metric tiles, in the hero — */
+    .hero-metrics{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,1fr);
+      gap:1px;background:var(--c-line);border:1px solid var(--c-line);border-radius:var(--radius);
+      overflow:hidden;margin-top:6px}
+    .hm{background:linear-gradient(180deg,rgba(20,25,37,.9),rgba(26,32,48,.7));padding:16px 18px;display:flex;flex-direction:column;gap:5px}
+    .hm .label{display:flex;align-items:center;gap:7px}
+    .hm .pip{width:7px;height:7px;border-radius:2px}
+    .hm .num{font-family:var(--f-mono);font-weight:700;font-size:clamp(1.5rem,1.1rem + 1.4vw,2.1rem);letter-spacing:-.03em;color:var(--c-ink)}
+    .hm .sub{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3)}
+    .hm .sub b{color:var(--c-green)}
+    .hm.is-live .num{color:var(--c-green)}
+    @media (max-width:780px){.hero-metrics{grid-template-columns:repeat(2,1fr)}}
+
+    /* — mission panel under hero — */
+    .bio{margin-top:var(--s-4);border:1px solid var(--c-line);border-left:3px solid var(--c-green);
+      border-radius:var(--radius);background:var(--c-panel);padding:clamp(18px,2.4vw,26px)}
+    .bio .label{margin-bottom:10px;color:var(--c-green)}
+    .bio p{color:var(--c-ink-2);font-size:clamp(.98rem,.94rem + .3vw,1.08rem);max-width:74ch}
+
+    /* ================= SECTION HEADINGS ================= */
+    .sec{margin-top:clamp(40px,5vw,68px)}
+    .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:var(--s-5)}
+    .sec-head h2{font-size:var(--t-h2)}
+    .sec-head .idx{font-family:var(--f-mono);font-size:var(--t-sm);color:var(--c-blue)}
+    .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--c-line),transparent);align-self:center}
+
+    /* ================= BENTO GRID ================= */
+    .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--grid-gap)}
+    .card{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius);
+      padding:clamp(16px,2vw,22px);position:relative;transition:border-color .25s,transform .25s var(--ease),box-shadow .25s}
+    .card:hover{border-color:var(--c-line-soft)}
+
+    /* — collective impact: one big bento number + supporting tiles + donut — */
+    .tile{display:flex;flex-direction:column;gap:6px;overflow:hidden}
+    .tile .corner{position:absolute;top:0;right:0;width:46px;height:46px;opacity:.5}
+    .tile .label{display:flex;align-items:center;gap:7px}
+    .tile .label .pip{width:7px;height:7px;border-radius:2px}
+    .tile .num{font-family:var(--f-mono);font-weight:700;font-size:var(--t-stat);letter-spacing:-.03em;color:var(--c-ink)}
+    .tile .delta{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3)}
+    .tile .delta b{color:var(--c-green)}
+    .ci-raised{grid-column:span 5}
+    .ci-raised .num{font-size:clamp(2.4rem,1.6rem + 3vw,3.6rem);
+      background:linear-gradient(120deg,var(--c-green),var(--c-blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .ci-small{grid-column:span 3}
+    .spark{margin-top:6px;width:100%;height:38px;display:block}
+    /* donut card for "where dollars go" collective view */
+    .alloc{grid-column:span 4;display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,2vw,26px);align-items:center}
+    .donut-wrap{position:relative;width:clamp(120px,12vw,150px);aspect-ratio:1;flex:0 0 auto}
+    .donut{width:100%;height:100%;transform:rotate(-90deg)}
+    .donut circle{fill:none;stroke-width:18;stroke-linecap:butt}
+    .donut .track{stroke:var(--c-line-soft)}
+    .donut .seg{transition:stroke-dashoffset 1.1s var(--ease)}
+    .donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+    .donut-center .big{font-family:var(--f-mono);font-weight:700;font-size:1.2rem;color:var(--c-ink)}
+    .donut-center small{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.12em;color:var(--c-ink-3);text-transform:uppercase}
+    .legend{display:flex;flex-direction:column;gap:9px}
+    .legend li{list-style:none;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center}
+    .legend .sw{width:12px;height:12px;border-radius:3px}
+    .legend .ln{color:var(--c-ink-2);font-size:var(--t-xs)}
+    .legend .pc{font-family:var(--f-mono);font-weight:600;font-size:var(--t-xs);color:var(--c-ink)}
+    @media (max-width:980px){.ci-raised{grid-column:span 12}.ci-small{grid-column:span 6}.alloc{grid-column:span 12}}
+    @media (max-width:520px){.ci-small{grid-column:span 12}.alloc{grid-template-columns:1fr;justify-items:center}}
+
+    /* ================= REPEAT-VISIT HOOK — "since your last visit" ================= */
+    .since{position:relative;overflow:hidden;grid-column:span 12;
+      border:1px solid rgba(77,159,255,.3);border-radius:var(--radius);
+      background:
+        radial-gradient(140% 160% at 100% 0%,rgba(77,159,255,.16),transparent 55%),
+        linear-gradient(180deg,var(--c-panel),var(--c-panel-2));
+      padding:clamp(18px,2.4vw,26px);
+      display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,2.4vw,30px);align-items:center}
+    .since .since-ico{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
+      background:var(--c-blue-dim);border:1px solid rgba(77,159,255,.3)}
+    .since .since-ico svg{width:24px;height:24px}
+    .since .since-body .label{color:var(--c-blue);margin-bottom:6px}
+    .since .since-body h3{font-size:var(--t-h3);font-weight:600;margin-bottom:4px}
+    .since-deltas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .since-deltas .chg{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:var(--t-xs);
+      color:var(--c-ink-2);background:var(--c-panel);border:1px solid var(--c-line);border-radius:99px;padding:5px 11px}
+    .since-deltas .chg b{color:var(--c-green)}
+    .since-deltas .chg .pip{width:6px;height:6px;border-radius:50%}
+    .streak{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;flex:0 0 auto}
+    .streak .sn{font-family:var(--f-mono);font-weight:700;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem);
+      color:var(--c-amber);line-height:1}
+    .streak .sl{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;color:var(--c-ink-3)}
+    .streak .flames{display:flex;gap:3px;margin-top:4px}
+    .streak .flames svg{width:13px;height:13px}
+    @media (max-width:680px){.since{grid-template-columns:1fr;text-align:left}.streak{flex-direction:row;justify-content:flex-start;align-items:center}}
+
+    /* ================= FUNDRAISER CARDS ================= */
+    .fr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--grid-gap)}
+    .fr-card{display:flex;flex-direction:column;gap:14px;overflow:hidden}
+    .fr-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .status{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;
+      padding:4px 9px;border-radius:99px;display:inline-flex;align-items:center;gap:6px}
+    .status.active{color:var(--c-green);background:var(--c-green-dim);border:1px solid rgba(52,224,161,.3)}
+    .status.funded{color:var(--c-blue);background:var(--c-blue-dim);border:1px solid rgba(77,159,255,.3)}
+    .status .s-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+    .fr-card h3{font-size:var(--t-h3);font-weight:600;line-height:1.18}
+    .fr-card a.fr-link:hover h3{color:var(--c-green)}
+    .fr-raised{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+    .fr-raised .r{font-family:var(--f-mono);font-weight:700;font-size:1.45rem;color:var(--c-ink)}
+    .fr-raised .g{font-family:var(--f-mono);font-size:var(--t-sm);color:var(--c-ink-3)}
+    .meter{height:8px;border-radius:99px;background:var(--c-line-soft);overflow:hidden;position:relative}
+    .meter i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.2s var(--ease);
+      background:linear-gradient(90deg,var(--c-green),var(--c-blue))}
+    .fr-card.funded .meter i{background:linear-gradient(90deg,var(--c-blue),var(--c-violet))}
+    .fr-foot{display:flex;align-items:center;justify-content:space-between;font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3);margin-top:auto}
+    .fr-foot .pct{color:var(--c-ink-2);font-weight:600}
+    .fr-actions{display:flex;gap:10px;margin-top:2px}
+    .fr-actions .btn{flex:1;justify-content:center;padding:9px 14px;font-size:var(--t-xs)}
+    .openlink{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-blue)}
+    .openlink svg{width:12px;height:12px;transition:transform .2s}
+    .fr-link:hover .openlink svg{transform:translate(2px,-2px)}
+    @media (max-width:880px){.fr-grid{grid-template-columns:1fr;}}
+
+    /* ================= TWO-COL: leaderboard + events ================= */
+    .duo{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+    @media (max-width:920px){.duo{grid-template-columns:1fr}}
+
+    /* leaderboard */
+    .lead{list-style:none;display:flex;flex-direction:column}
+    .lead li{display:grid;grid-template-columns:30px 36px 1fr auto;gap:13px;align-items:center;
+      padding:13px 0;border-bottom:1px solid var(--c-line-soft)}
+    .lead li:last-child{border-bottom:none}
+    .lead .rk{font-family:var(--f-mono);font-weight:700;font-size:var(--t-sm);color:var(--c-ink-3);text-align:center}
+    .lead li:nth-child(1) .rk{color:var(--c-amber)}
+    .lead li:nth-child(2) .rk{color:var(--c-ink-2)}
+    .lead li:nth-child(3) .rk{color:var(--c-violet)}
+    .lead .lav{width:36px;height:36px;border-radius:10px;overflow:hidden;border:1px solid var(--c-line)}
+    .lead .lav svg{width:100%;height:100%;display:block}
+    .lead .lname{font-family:var(--f-display);font-weight:600;font-size:var(--t-sm)}
+    .lead a.lname:hover{color:var(--c-green)}
+    .lead .lsub{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3);margin-top:1px}
+    .lead .lbar{position:relative}
+    .lead .lactions{font-family:var(--f-mono);font-size:var(--t-sm);color:var(--c-ink);text-align:right}
+    .lead .lactions span{display:block;font-size:var(--t-label);letter-spacing:.1em;color:var(--c-ink-3);text-transform:uppercase}
+    .lead .lhealth{grid-column:2 / -1;height:5px;border-radius:99px;background:var(--c-line-soft);overflow:hidden;margin-top:-4px}
+    .lead .lhealth i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c-green),var(--c-blue));transition:width 1.1s var(--ease)}
+
+    /* events */
+    .ev-list{display:flex;flex-direction:column;gap:12px}
+    .ev{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
+      border:1px solid var(--c-line);border-radius:var(--radius);background:var(--c-panel);padding:14px 16px;transition:border-color .25s,transform .2s}
+    .ev:hover{border-color:var(--c-line-soft)}
+    .ev .cal{width:52px;height:56px;border-radius:10px;border:1px solid var(--c-line);overflow:hidden;
+      display:flex;flex-direction:column;text-align:center;flex:0 0 auto}
+    .ev .cal .m{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;
+      background:var(--c-panel-2);color:var(--c-ink-3);padding:3px 0;border-bottom:1px solid var(--c-line)}
+    .ev .cal .d{font-family:var(--f-mono);font-weight:700;font-size:1.25rem;color:var(--c-ink);padding:6px 0 4px;flex:1;display:grid;place-items:center}
+    .ev .en{font-family:var(--f-display);font-weight:600;font-size:var(--t-sm)}
+    .ev .em{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3);margin-top:2px}
+    .ev .rsvp{font-family:var(--f-mono);font-size:var(--t-xs);padding:8px 14px;border-radius:8px;
+      border:1px solid var(--c-line);color:var(--c-ink-2);white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+    .ev .rsvp:hover{border-color:var(--c-blue);color:var(--c-blue);background:var(--c-blue-dim)}
+    .ev .rsvp[aria-pressed="true"]{border-color:var(--c-green);color:var(--c-green);background:var(--c-green-dim)}
+
+    /* ================= DISCUSSION WALL + ORGANIZERS ================= */
+    .wall{list-style:none;display:flex;flex-direction:column}
+    .wall li{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--c-line-soft)}
+    .wall li:last-child{border-bottom:none}
+    .wall .wav{width:38px;height:38px;border-radius:10px;overflow:hidden;border:1px solid var(--c-line)}
+    .wall .wav svg{width:100%;height:100%;display:block}
+    .wall .wtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+    .wall .wn{font-family:var(--f-display);font-weight:600;font-size:var(--t-sm)}
+    .wall a.wn:hover{color:var(--c-green)}
+    .wall .wt{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3)}
+    .wall .wp{color:var(--c-ink-2);font-size:var(--t-sm);margin-top:4px}
+    /* composer */
+    .composer{margin-top:18px;border:1px solid var(--c-line);border-radius:var(--radius);background:var(--c-panel-2);
+      padding:14px 16px;display:flex;align-items:center;gap:12px}
+    .composer .field{flex:1;font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3);
+      background:var(--c-bg);border:1px solid var(--c-line);border-radius:8px;padding:10px 12px}
+    .composer .btn{flex:0 0 auto}
+
+    /* organizers / moderators */
+    .mods{display:flex;flex-direction:column;gap:12px}
+    .mod{display:grid;grid-template-columns:42px 1fr auto;gap:13px;align-items:center;
+      border:1px solid var(--c-line);border-radius:var(--radius);background:var(--c-panel);padding:13px 15px;transition:border-color .25s,transform .2s}
+    .mod:hover{border-color:var(--c-line-soft)}
+    a.mod.linked:hover{border-color:var(--c-blue);transform:translateX(2px)}
+    .mod .mav{width:42px;height:42px;border-radius:11px;overflow:hidden;border:1px solid var(--c-line)}
+    .mod .mav svg{width:100%;height:100%;display:block}
+    .mod .mn{font-family:var(--f-display);font-weight:600;font-size:var(--t-sm)}
+    .mod .ms{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3);margin-top:2px}
+    .mod .role{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.1em;text-transform:uppercase;
+      padding:4px 9px;border-radius:99px;white-space:nowrap}
+    .mod .role.lead{color:var(--c-green);background:var(--c-green-dim);border:1px solid rgba(52,224,161,.3)}
+    .mod .role.vol{color:var(--c-ink-3);border:1px solid var(--c-line)}
+    .mod .cgo{font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-blue);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+
+    /* ================= FOOTER (shared chrome) ================= */
+    .site-foot{border-top:1px solid var(--c-line);margin-top:var(--s-10);background:var(--c-void)}
+    .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--s-6);padding-block:var(--s-8) var(--s-6)}
+    .foot-brand .brand{margin-bottom:14px}
+    .foot-brand p{color:var(--c-ink-3);font-size:var(--t-sm);max-width:34ch}
+    .foot-col h4{font-family:var(--f-mono);font-size:var(--t-label);letter-spacing:.16em;text-transform:uppercase;color:var(--c-ink-3);margin-bottom:14px}
+    .foot-col a{display:block;color:var(--c-ink-2);font-size:var(--t-sm);padding:5px 0;transition:color .2s}
+    .foot-col a:hover{color:var(--c-green)}
+    .foot-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      padding-block:var(--s-5);border-top:1px solid var(--c-line);font-family:var(--f-mono);font-size:var(--t-xs);color:var(--c-ink-3)}
+    .foot-bar .gtee{display:inline-flex;align-items:center;gap:8px;color:var(--c-green)}
+    .foot-bar .gtee svg{width:14px;height:14px}
+    @media (max-width:780px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:span 2}}
+    @media (max-width:480px){.foot-grid{grid-template-columns:1fr}.foot-brand{grid-column:span 1}}
+
+    /* reveal-on-scroll */
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body data-direction="04" data-direction-name="Mission Control" data-page="community">
+
+  <!-- ============ SHARED HEADER ============ -->
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="../../index.html" data-track="nav_internal" data-prop-to="showroom" aria-label="GoFundMe Impact OS — home">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-9.5-9C.9 8.7 2.6 5 6 5c2 0 3.2 1.2 4 2.4C10.8 6.2 12 5 14 5c3.4 0 5.1 3.7 3.5 7-2.5 4.5-5.5 9-5.5 9z" fill="#0b0e14"/></svg>
+        </span>
+        <span><span class="gf">GoFund</span><b>Me</b></span>
+        <span class="os">IMPACT&nbsp;OS</span>
+      </a>
+      <nav class="head-nav" aria-label="Primary">
+        <a href="../../index.html" data-track="nav_internal" data-prop-to="showroom">Discover</a>
+        <a href="#impact" data-track="nav_internal" data-prop-to="how-it-works">How it works</a>
+        <a href="#" class="head-signin">Sign in</a>
+      </nav>
+      <div class="head-cta">
+        <a class="btn btn-primary" href="./fundraiser.html" data-track="nav_internal" data-prop-to="fundraiser">
+          Start a fundraiser
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- system status strip -->
+    <div class="sysbar">
+      <span class="live"><span class="dot" aria-hidden="true"></span>LIVE</span>
+      <span class="sep">/</span>
+      <span class="crumb"><a href="../../index.html" data-track="nav_internal" data-prop-to="showroom">communities</a> · watch-duty</span>
+      <span class="sep">/</span>
+      <span><b style="color:var(--c-green)">1,240</b>&nbsp;online&nbsp;now</span>
+      <span class="sep">/</span>
+      <span>transparency_index&nbsp;<b style="color:var(--c-green)">A+</b></span>
+    </div>
+
+    <!-- ===== HERO: the human emotional anchor above the dashboards ===== -->
+    <section class="hero reveal" aria-labelledby="comm-name">
+      <div class="avatar" aria-hidden="true">
+        <!-- generative community sigil: radar/watch eye on a graphite grid -->
+        <svg viewBox="0 0 120 120" role="img" aria-label="Watch Duty community emblem">
+          <defs>
+            <linearGradient id="av" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1a2030"/><stop offset="1" stop-color="#0e1219"/>
+            </linearGradient>
+            <linearGradient id="avg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#34e0a1"/><stop offset="1" stop-color="#4d9fff"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#av)"/>
+          <g stroke="#252c3c" stroke-width="1" opacity=".7">
+            <path d="M0 30h120M0 60h120M0 90h120M30 0v120M60 0v120M90 0v120"/>
+          </g>
+          <circle cx="60" cy="60" r="42" fill="none" stroke="url(#avg)" stroke-width="2" opacity=".4"/>
+          <circle cx="60" cy="60" r="28" fill="none" stroke="url(#avg)" stroke-width="2" opacity=".6"/>
+          <circle cx="60" cy="60" r="6" fill="#34e0a1"/>
+          <path d="M60 18v18M60 84v18M18 60h18M84 60h18" stroke="url(#avg)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M60 60L92 34" stroke="#34e0a1" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="hero-id">
+        <div class="verirow">
+          <h1 id="comm-name">Watch Duty — Wildfire Watchers</h1>
+          <span class="verified" title="Verified 501(c)(3) community">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.4 1.7 2.9-.3 1 2.8 2.6 1.4-.7 2.9 1 2.8-2.2 1.9-.3 2.9-2.9.5-1.8 2.3-2.7-1.1-2.7 1.1-1.8-2.3-2.9-.5-.3-2.9L1.1 14l1-2.8-.7-2.9 2.6-1.4 1-2.8 2.9.3z" fill="#4d9fff"/><path d="M8.5 12l2.3 2.3 4.7-4.8" stroke="#0b0e14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Verified 501(c)(3)
+          </span>
+          <span class="handle">@watchduty</span>
+        </div>
+        <p class="tagline">A volunteer community keeping Northern California ahead of wildfire — sharing real-time intel, funding life-saving tools, and showing up for each other.</p>
+        <span class="meta-since">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="#6e7a92" stroke-width="1.6"/><path d="M3 9h18M8 3v4M16 3v4" stroke="#6e7a92" stroke-width="1.6" stroke-linecap="round"/></svg>
+          FOUNDED&nbsp;2020&nbsp;·&nbsp;SONOMA&nbsp;COUNTY,&nbsp;CA
+        </span>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-join" type="button"
+                data-track="community_join_click" data-prop-community="watch-duty">
+          Join community
+        </button>
+        <button class="btn btn-follow" type="button" aria-pressed="false"
+                data-track="follow_organizer_click" data-prop-who="janahan">
+          <span class="plus" aria-hidden="true">+</span><span class="follow-label">Follow</span>
+        </button>
+        <button class="btn btn-share" type="button"
+                data-track="share_click" data-prop-channel="copy" aria-label="Share Watch Duty community">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.7"/></svg>
+          Share
+        </button>
+        <span class="followhint">48,200 watchers strong</span>
+      </div>
+
+      <!-- signature live metric tiles, with animated counters -->
+      <div class="hero-metrics" role="group" aria-label="Community headline stats">
+        <div class="hm">
+          <span class="label"><span class="pip" style="background:var(--c-blue)"></span>Members</span>
+          <span class="num mono" data-countto="48200" data-sep="1">0</span>
+          <span class="sub"><b>+312</b> this week</span>
+        </div>
+        <div class="hm is-live">
+          <span class="label"><span class="pip" style="background:var(--c-green)"></span>Online now</span>
+          <span class="num mono" data-countto="1240" data-sep="1">0</span>
+          <span class="sub">live · last sync 12s ago</span>
+        </div>
+        <div class="hm">
+          <span class="label"><span class="pip" style="background:var(--c-amber)"></span>Active watchers</span>
+          <span class="num mono" data-countto="312">0</span>
+          <span class="sub">on shift across 6 counties</span>
+        </div>
+        <div class="hm">
+          <span class="label"><span class="pip" style="background:var(--c-violet)"></span>Counties covered</span>
+          <span class="num mono" data-countto="6">0</span>
+          <span class="sub">Northern California</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- mission (the "why") -->
+    <section class="bio reveal" aria-label="About Watch Duty">
+      <p class="label">// community_mission</p>
+      <p>When a fire starts, minutes decide everything. We are 48,200 neighbors who refuse to find out
+         from the smoke. Together we run a real-time watch network, fund the sensors and go-bags that
+         save lives, and stand by each other when the worst comes — so no household on the ridge ever
+         faces a wildfire alone.</p>
+    </section>
+
+    <!-- ===== REPEAT-VISIT HOOK: what changed since your last visit ===== -->
+    <section class="sec" aria-labelledby="since-h">
+      <div class="sec-head">
+        <span class="idx mono">01</span>
+        <h2 id="since-h">Since you were last here</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="bento">
+        <div class="card since reveal" aria-label="What changed since your last visit">
+          <span class="since-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#4d9fff" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="#4d9fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="since-body">
+            <p class="label">// welcome_back · 4 days away</p>
+            <h3>3 things moved while you were gone</h3>
+            <div class="since-deltas">
+              <span class="chg"><span class="pip" style="background:var(--c-green)"></span><b>+184</b>&nbsp;new members joined</span>
+              <span class="chg"><span class="pip" style="background:var(--c-blue)"></span><b>+$6,300</b>&nbsp;raised collectively</span>
+              <span class="chg"><span class="pip" style="background:var(--c-amber)"></span><b>2</b>&nbsp;sensors went live · Glen Ellen</span>
+            </div>
+          </div>
+          <div class="streak" aria-label="Your community streak: 5 weeks">
+            <span class="sn mono">5</span>
+            <span class="sl">week streak</span>
+            <span class="flames" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4 4 5 7 5 10a5 5 0 11-10 0c0-3 1-6 5-10z" fill="#ffb547" fill-opacity=".3" stroke="#ffb547" stroke-width="1.6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4 4 5 7 5 10a5 5 0 11-10 0c0-3 1-6 5-10z" fill="#ffb547" fill-opacity=".3" stroke="#ffb547" stroke-width="1.6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4 4 5 7 5 10a5 5 0 11-10 0c0-3 1-6 5-10z" fill="#ffb547" fill-opacity=".3" stroke="#ffb547" stroke-width="1.6"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COLLECTIVE IMPACT (bento data cards + draw-in donut) ===== -->
+    <section class="sec" id="impact" aria-labelledby="impact-h">
+      <div class="sec-head">
+        <span class="idx mono">02</span>
+        <h2 id="impact-h">Collective impact</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="bento">
+        <div class="card tile ci-raised reveal">
+          <span class="corner" aria-hidden="true">
+            <svg viewBox="0 0 46 46"><path d="M0 0h46v46" fill="none" stroke="#34e0a1" stroke-opacity=".25"/></svg>
+          </span>
+          <span class="label"><span class="pip" style="background:var(--c-green)"></span>Raised together</span>
+          <span class="num mono" data-countto="2.1" data-prefix="$" data-suffix="M" data-decimals="1">$0.0M</span>
+          <span class="delta">across <b>14</b> fundraisers · 100% directed to verified causes</span>
+          <svg class="spark" viewBox="0 0 300 38" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34e0a1" stop-opacity=".5"/><stop offset="1" stop-color="#34e0a1" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 34 L30 31 L60 32 L90 25 L120 26 L150 18 L180 20 L210 12 L240 14 L270 6 L300 3 L300 38 L0 38Z" fill="url(#spg)"/>
+            <path class="spark-line" d="M0 34 L30 31 L60 32 L90 25 L120 26 L150 18 L180 20 L210 12 L240 14 L270 6 L300 3" fill="none" stroke="#34e0a1" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card tile ci-small reveal">
+          <span class="label"><span class="pip" style="background:var(--c-blue)"></span>Fundraisers</span>
+          <span class="num mono" data-countto="14">0</span>
+          <span class="delta">3 active · 11 funded</span>
+        </div>
+        <div class="card tile ci-small reveal">
+          <span class="label"><span class="pip" style="background:var(--c-amber)"></span>Residents reached</span>
+          <span class="num mono" data-countto="50000" data-sep="1">0</span>
+          <span class="delta">across <b>6</b> counties</span>
+        </div>
+
+        <!-- collective allocation donut — where the dollars go -->
+        <div class="card alloc reveal" aria-label="How the community's funds are allocated">
+          <div class="donut-wrap">
+            <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="45% hardware, 25% platform, 20% training, 10% operations">
+              <circle class="track" cx="60" cy="60" r="44"/>
+              <!-- circumference = 2*pi*44 ≈ 276.46 -->
+              <circle class="seg" cx="60" cy="60" r="44" stroke="#34e0a1"
+                      stroke-dasharray="276.46" stroke-dashoffset="276.46"
+                      data-len="124.41" data-off="0"/>
+              <circle class="seg" cx="60" cy="60" r="44" stroke="#4d9fff"
+                      stroke-dasharray="276.46" stroke-dashoffset="276.46"
+                      data-len="69.11" data-off="124.41"/>
+              <circle class="seg" cx="60" cy="60" r="44" stroke="#ffb547"
+                      stroke-dasharray="276.46" stroke-dashoffset="276.46"
+                      data-len="55.29" data-off="193.52"/>
+              <circle class="seg" cx="60" cy="60" r="44" stroke="#9d7bff"
+                      stroke-dasharray="276.46" stroke-dashoffset="276.46"
+                      data-len="27.65" data-off="248.81"/>
+            </svg>
+            <div class="donut-center">
+              <span class="big mono">100%</span>
+              <small>allocated</small>
+            </div>
+          </div>
+          <ul class="legend">
+            <li><span class="sw" style="background:var(--c-green)"></span><span class="ln">Sensor hardware</span><span class="pc mono">45%</span></li>
+            <li><span class="sw" style="background:var(--c-blue)"></span><span class="ln">Alert platform &amp; maps</span><span class="pc mono">25%</span></li>
+            <li><span class="sw" style="background:var(--c-amber)"></span><span class="ln">Volunteer training</span><span class="pc mono">20%</span></li>
+            <li><span class="sw" style="background:var(--c-violet)"></span><span class="ln">Operations</span><span class="pc mono">10%</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED / ACTIVE FUNDRAISERS ===== -->
+    <section class="sec" aria-labelledby="fr-h">
+      <div class="sec-head">
+        <span class="idx mono">03</span>
+        <h2 id="fr-h">Fundraisers we're backing</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="fr-grid">
+        <!-- card 1 — cross-links to fundraiser.html -->
+        <article class="card fr-card reveal">
+          <div class="fr-top">
+            <span class="status active"><span class="s-dot"></span>Active</span>
+            <span class="mono" style="font-size:var(--t-xs);color:var(--c-ink-3)">2,847 donors</span>
+          </div>
+          <a class="fr-link" href="./fundraiser.html"
+             data-track="fundraiser_card_click" data-prop-fundraiser="alerts" aria-label="Open Real-Time Alerts for Wildfire Safety">
+            <h3>Real-Time Alerts for Wildfire Safety</h3>
+          </a>
+          <div class="fr-raised">
+            <span class="r mono">$112,340</span><span class="g mono">/ $150,000</span>
+          </div>
+          <div class="meter" aria-hidden="true"><i data-fill="74.9"></i></div>
+          <div class="fr-foot"><span class="pct">74.9% funded</span><span>19 days left</span></div>
+          <div class="fr-actions">
+            <a class="btn btn-primary fr-link" href="./fundraiser.html"
+               data-track="cta_donate_click" data-prop-location="community-card">Donate</a>
+            <a class="btn btn-ghost fr-link" href="./fundraiser.html"
+               data-track="nav_internal" data-prop-to="fundraiser">
+              Open
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- card 2 -->
+        <article class="card fr-card reveal">
+          <div class="fr-top">
+            <span class="status active"><span class="s-dot"></span>Active</span>
+            <span class="mono" style="font-size:var(--t-xs);color:var(--c-ink-3)">1,210 donors</span>
+          </div>
+          <a class="fr-link" href="./fundraiser.html"
+             data-track="fundraiser_card_click" data-prop-fundraiser="go-bags" aria-label="Open Evacuation Go-Bags for 500 Families">
+            <h3>Evacuation Go-Bags for 500 Families</h3>
+          </a>
+          <div class="fr-raised">
+            <span class="r mono">$38,900</span><span class="g mono">/ $40,000</span>
+          </div>
+          <div class="meter" aria-hidden="true"><i data-fill="97.25"></i></div>
+          <div class="fr-foot"><span class="pct">97.3% funded</span><span>almost there</span></div>
+          <div class="fr-actions">
+            <a class="btn btn-primary fr-link" href="./fundraiser.html"
+               data-track="cta_donate_click" data-prop-location="community-card">Donate</a>
+            <a class="btn btn-ghost fr-link" href="./fundraiser.html"
+               data-track="nav_internal" data-prop-to="fundraiser">
+              Open
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- card 3 — Funded -->
+        <article class="card fr-card funded reveal">
+          <div class="fr-top">
+            <span class="status funded"><span class="s-dot"></span>Funded</span>
+            <span class="mono" style="font-size:var(--t-xs);color:var(--c-ink-3)">940 donors</span>
+          </div>
+          <a class="fr-link" href="./fundraiser.html"
+             data-track="fundraiser_card_click" data-prop-fundraiser="rebuild" aria-label="Open Rebuild the Vasquez Family Home">
+            <h3>Rebuild the Vasquez Family Home</h3>
+          </a>
+          <div class="fr-raised">
+            <span class="r mono">$87,200</span><span class="g mono">/ $85,000</span>
+          </div>
+          <div class="meter" aria-hidden="true"><i data-fill="100"></i></div>
+          <div class="fr-foot"><span class="pct" style="color:var(--c-blue)">102.6% · goal met</span><span>complete</span></div>
+          <div class="fr-actions">
+            <a class="btn btn-ghost fr-link" href="./fundraiser.html" style="flex:1;justify-content:center"
+               data-track="fundraiser_card_click" data-prop-fundraiser="rebuild">
+              See the outcome
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== LEADERBOARD + UPCOMING EVENTS ===== -->
+    <section class="sec" aria-labelledby="board-h">
+      <div class="sec-head">
+        <span class="idx mono">04</span>
+        <h2 id="board-h">This month's leaders &amp; what's next</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="duo">
+        <!-- leaderboard -->
+        <div class="card reveal">
+          <p class="label" style="margin-bottom:14px">// top_contributors · may</p>
+          <ul class="lead">
+            <li>
+              <span class="rk mono">01</span>
+              <span class="lav" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#101521"/><circle cx="18" cy="18" r="13" fill="none" stroke="#34e0a1" stroke-width="2" opacity=".5"/><text x="18" y="18" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="700" fill="#34e0a1" text-anchor="middle" dominant-baseline="central">JS</text></svg>
+              </span>
+              <div>
+                <a class="lname" href="./profile.html" data-track="nav_internal" data-prop-to="profile">Janahan S.</a>
+                <div class="lsub">lead organizer · all-time #1</div>
+              </div>
+              <div class="lactions mono">14<span>actions</span></div>
+              <div class="lhealth" aria-hidden="true"><i data-fill="100"></i></div>
+            </li>
+            <li>
+              <span class="rk mono">02</span>
+              <span class="lav" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#101521"/><text x="18" y="18" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="700" fill="#4d9fff" text-anchor="middle" dominant-baseline="central">MG</text></svg>
+              </span>
+              <div>
+                <span class="lname">Maria G.</span>
+                <div class="lsub">donor · 4 fundraisers</div>
+              </div>
+              <div class="lactions mono">11<span>actions</span></div>
+              <div class="lhealth" aria-hidden="true"><i data-fill="78"></i></div>
+            </li>
+            <li>
+              <span class="rk mono">03</span>
+              <span class="lav" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#101521"/><text x="18" y="18" font-family="'Space Grotesk',sans-serif" font-size="11" font-weight="700" fill="#9d7bff" text-anchor="middle" dominant-baseline="central">OK</text></svg>
+              </span>
+              <div>
+                <span class="lname">The Okafor Family</span>
+                <div class="lsub">recurring donors</div>
+              </div>
+              <div class="lactions mono">9<span>actions</span></div>
+              <div class="lhealth" aria-hidden="true"><i data-fill="64"></i></div>
+            </li>
+            <li>
+              <span class="rk mono">04</span>
+              <span class="lav" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#101521"/><text x="18" y="18" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="700" fill="#ffb547" text-anchor="middle" dominant-baseline="central">DT</text></svg>
+              </span>
+              <div>
+                <span class="lname">Dev T.</span>
+                <div class="lsub">watcher · 6-month streak</div>
+              </div>
+              <div class="lactions mono">8<span>actions</span></div>
+              <div class="lhealth" aria-hidden="true"><i data-fill="57"></i></div>
+            </li>
+            <li>
+              <span class="rk mono">05</span>
+              <span class="lav" aria-hidden="true">
+                <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#101521"/><text x="18" y="18" font-family="'Space Grotesk',sans-serif" font-size="11" font-weight="700" fill="#34e0a1" text-anchor="middle" dominant-baseline="central">SR</text></svg>
+              </span>
+              <div>
+                <span class="lname">Sonoma Rotary</span>
+                <div class="lsub">match partner · $1,000</div>
+              </div>
+              <div class="lactions mono">7<span>actions</span></div>
+              <div class="lhealth" aria-hidden="true"><i data-fill="50"></i></div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- upcoming events -->
+        <div class="reveal">
+          <p class="label" style="margin-bottom:14px">// upcoming_events · 3</p>
+          <div class="ev-list">
+            <div class="ev">
+              <span class="cal" aria-hidden="true"><span class="m">Jun</span><span class="d mono">14</span></span>
+              <div><span class="en">Evacuation Drill</span><div class="em">Sat 9:00 AM · Glen Ellen staging area</div></div>
+              <button class="rsvp" type="button" aria-pressed="false"
+                      data-track="event_rsvp_click" data-prop-event="drill">RSVP</button>
+            </div>
+            <div class="ev">
+              <span class="cal" aria-hidden="true"><span class="m">Jun</span><span class="d mono">21</span></span>
+              <div><span class="en">Volunteer Watch Training</span><div class="em">Sat 10:00 AM · 48 spots open</div></div>
+              <button class="rsvp" type="button" aria-pressed="false"
+                      data-track="event_rsvp_click" data-prop-event="training">RSVP</button>
+            </div>
+            <div class="ev">
+              <span class="cal" aria-hidden="true"><span class="m">Jun</span><span class="d mono">28</span></span>
+              <div><span class="en">Community Town Hall</span><div class="em">Sat 6:00 PM · Sonoma Veterans Hall</div></div>
+              <button class="rsvp" type="button" aria-pressed="false"
+                      data-track="event_rsvp_click" data-prop-event="townhall">RSVP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DISCUSSION WALL + ORGANIZERS ===== -->
+    <section class="sec" aria-labelledby="wall-h">
+      <div class="sec-head">
+        <span class="idx mono">05</span>
+        <h2 id="wall-h">On the wall</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="duo">
+        <!-- discussion wall -->
+        <div class="card reveal">
+          <p class="label" style="margin-bottom:6px">// recent_posts</p>
+          <ul class="wall">
+            <li>
+              <span class="wav" aria-hidden="true">
+                <svg viewBox="0 0 38 38"><rect width="38" height="38" fill="#101521"/><text x="19" y="19" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="700" fill="#4d9fff" text-anchor="middle" dominant-baseline="central">LP</text></svg>
+              </span>
+              <div>
+                <div class="wtop"><span class="wn">Lin P.</span><span class="wt">WATCHER · 3h ago</span></div>
+                <p class="wp">Spotted smoke near Calistoga, reported to Cal Fire — all clear ✅. Stay sharp out there, ridge crew.</p>
+              </div>
+            </li>
+            <li>
+              <span class="wav" aria-hidden="true">
+                <svg viewBox="0 0 38 38"><rect width="38" height="38" fill="#101521"/><text x="19" y="19" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="700" fill="#34e0a1" text-anchor="middle" dominant-baseline="central">JS</text></svg>
+              </span>
+              <div>
+                <div class="wtop"><a class="wn" href="./profile.html" data-track="nav_internal" data-prop-to="profile">Janahan S.</a><span class="wt">LEAD · 1d ago</span></div>
+                <p class="wp">New sensors live on Glen Ellen ridge 🎉 — 1,900 more homes now covered. Thank you to everyone who funded batch #3.</p>
+              </div>
+            </li>
+            <li>
+              <span class="wav" aria-hidden="true">
+                <svg viewBox="0 0 38 38"><rect width="38" height="38" fill="#101521"/><text x="19" y="19" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="700" fill="#ffb547" text-anchor="middle" dominant-baseline="central">SR</text></svg>
+              </span>
+              <div>
+                <div class="wtop"><span class="wn">Sam R.</span><span class="wt">MEMBER · 2d ago</span></div>
+                <p class="wp">Go-bag checklist PDF is in the files — please share with anyone new on the ridge. Two minutes now saves a scramble later.</p>
+              </div>
+            </li>
+          </ul>
+          <!-- composer (real focusable action) -->
+          <div class="composer">
+            <span class="field" aria-hidden="true">Share an update with 48,200 watchers…</span>
+            <button class="btn btn-primary" type="button" data-track="comment_post_click" aria-label="Post to the community wall">
+              Post
+            </button>
+          </div>
+        </div>
+
+        <!-- organizers / moderators -->
+        <div class="reveal">
+          <p class="label" style="margin-bottom:14px">// organizers · 5</p>
+          <div class="mods">
+            <a class="mod linked" href="./profile.html"
+               data-track="nav_internal" data-prop-to="profile" aria-label="View Janahan Sivanesan's profile">
+              <span class="mav" aria-hidden="true">
+                <svg viewBox="0 0 42 42"><rect width="42" height="42" fill="#101521"/><circle cx="21" cy="21" r="14" fill="none" stroke="#34e0a1" stroke-width="2" opacity=".5"/><text x="21" y="21" font-family="'Space Grotesk',sans-serif" font-size="15" font-weight="700" fill="#34e0a1" text-anchor="middle" dominant-baseline="central">JS</text></svg>
+              </span>
+              <div><span class="mn">Janahan Sivanesan</span><span class="ms">Founder · since 2020</span></div>
+              <span class="role lead">Lead</span>
+            </a>
+            <div class="mod">
+              <span class="mav" aria-hidden="true">
+                <svg viewBox="0 0 42 42"><rect width="42" height="42" fill="#101521"/><text x="21" y="21" font-family="'Space Grotesk',sans-serif" font-size="15" font-weight="700" fill="#4d9fff" text-anchor="middle" dominant-baseline="central">MG</text></svg>
+              </span>
+              <div><span class="mn">Maria Gallego</span><span class="ms">Dispatch coordinator</span></div>
+              <span class="role vol">Mod</span>
+            </div>
+            <div class="mod">
+              <span class="mav" aria-hidden="true">
+                <svg viewBox="0 0 42 42"><rect width="42" height="42" fill="#101521"/><text x="21" y="21" font-family="'Space Grotesk',sans-serif" font-size="15" font-weight="700" fill="#9d7bff" text-anchor="middle" dominant-baseline="central">DT</text></svg>
+              </span>
+              <div><span class="mn">Dev Thomas</span><span class="ms">Sensor network lead</span></div>
+              <span class="role vol">Mod</span>
+            </div>
+            <div class="mod">
+              <span class="mav" aria-hidden="true">
+                <svg viewBox="0 0 42 42"><rect width="42" height="42" fill="#101521"/><text x="21" y="21" font-family="'Space Grotesk',sans-serif" font-size="15" font-weight="700" fill="#ffb547" text-anchor="middle" dominant-baseline="central">LP</text></svg>
+              </span>
+              <div><span class="mn">Lin Park</span><span class="ms">Watch shift captain</span></div>
+              <span class="role vol">Mod</span>
+            </div>
+            <div class="mod">
+              <span class="mav" aria-hidden="true">
+                <svg viewBox="0 0 42 42"><rect width="42" height="42" fill="#101521"/><text x="21" y="21" font-family="'Space Grotesk',sans-serif" font-size="15" font-weight="700" fill="#34e0a1" text-anchor="middle" dominant-baseline="central">SR</text></svg>
+              </span>
+              <div><span class="mn">Sam Rivera</span><span class="ms">Training &amp; go-bags</span></div>
+              <span class="role vol">Mod</span>
+            </div>
+          </div>
+
+          <!-- secondary join nudge -->
+          <div class="card" style="margin-top:16px;border-left:3px solid var(--c-green);display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <div style="flex:1;min-width:180px">
+              <p class="label" style="color:var(--c-green);margin-bottom:6px">// be_the_312th_watcher</p>
+              <p style="color:var(--c-ink-2);font-size:var(--t-sm)">Training graduates 48 new watchers a month. Your county needs eyes.</p>
+            </div>
+            <button class="btn btn-primary" type="button"
+                    data-track="community_join_click" data-prop-community="watch-duty">Join community</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ SHARED FOOTER ============ -->
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="../../index.html" data-track="nav_internal" data-prop-to="showroom" aria-label="GoFundMe Impact OS — home">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-9.5-9C.9 8.7 2.6 5 6 5c2 0 3.2 1.2 4 2.4C10.8 6.2 12 5 14 5c3.4 0 5.1 3.7 3.5 7-2.5 4.5-5.5 9-5.5 9z" fill="#0b0e14"/></svg></span>
+            <span><span class="gf">GoFund</span><b>Me</b></span><span class="os">IMPACT&nbsp;OS</span>
+          </a>
+          <p>Radical transparency for generosity. See exactly where every dollar goes — measured, milestoned, and accountable.</p>
+        </div>
+        <nav class="foot-col" aria-label="Explore">
+          <h4>Explore</h4>
+          <a href="./profile.html" data-track="nav_internal" data-prop-to="profile">Organizer profile</a>
+          <a href="./fundraiser.html" data-track="nav_internal" data-prop-to="fundraiser">Fundraiser</a>
+          <a href="./community.html" data-track="nav_internal" data-prop-to="community">Community</a>
+        </nav>
+        <nav class="foot-col" aria-label="Platform">
+          <h4>Platform</h4>
+          <a href="#">How it works</a>
+          <a href="#">Giving Guarantee</a>
+          <a href="#">Transparency index</a>
+        </nav>
+        <nav class="foot-col" aria-label="Company">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Help center</a>
+          <a href="#">Careers</a>
+        </nav>
+      </div>
+      <div class="foot-bar">
+        <span class="gtee">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7z" stroke="#34e0a1" stroke-width="1.6"/><path d="M8.5 12l2.3 2.3 4.7-4.8" stroke="#34e0a1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          GoFundMe Giving Guarantee
+        </span>
+        <span>© 2026 GoFundMe · Impact OS prototype · made in Sonoma County, CA</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ====== Direction-04 microinteractions (vanilla, reduced-motion aware) ===== */
+    (function(){
+      'use strict';
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---- follow toggle (visual state; tracking handled by proto.js) ---- */
+      var follow = document.querySelector('.btn-follow');
+      if(follow){
+        follow.addEventListener('click',function(){
+          var on = follow.getAttribute('aria-pressed')==='true';
+          follow.setAttribute('aria-pressed', String(!on));
+          follow.querySelector('.follow-label').textContent = on ? 'Follow' : 'Following';
+        });
+      }
+
+      /* ---- join toggle (visual confirmation; both join buttons) ---- */
+      document.querySelectorAll('.btn-join,[data-track="community_join_click"]').forEach(function(btn){
+        if(btn.classList.contains('rsvp')) return;
+        btn.addEventListener('click',function(){
+          var joined = btn.getAttribute('data-joined')==='true';
+          btn.setAttribute('data-joined', String(!joined));
+          if(btn.classList.contains('btn-join')){
+            btn.textContent = joined ? 'Join community' : '✓ Joined';
+          }
+        });
+      });
+
+      /* ---- RSVP toggle ---- */
+      document.querySelectorAll('.rsvp').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var on = btn.getAttribute('aria-pressed')==='true';
+          btn.setAttribute('aria-pressed', String(!on));
+          btn.textContent = on ? 'RSVP' : '✓ Going';
+        });
+      });
+
+      /* ---- share button: brief confirmation ---- */
+      var share = document.querySelector('.btn-share');
+      if(share){
+        share.addEventListener('click',function(){
+          var label = share.lastChild;
+          var prev = label.textContent;
+          label.textContent = ' Link copied';
+          setTimeout(function(){ label.textContent = prev; }, 1600);
+        });
+      }
+
+      /* ---- count-up stat animator ---- */
+      function animateCount(el){
+        var target = parseFloat(el.getAttribute('data-countto'));
+        var decimals = parseInt(el.getAttribute('data-decimals')||'0',10);
+        var prefix = el.getAttribute('data-prefix')||'';
+        var suffix = el.getAttribute('data-suffix')||'';
+        var sep = el.getAttribute('data-sep');
+        function fmt(v){
+          var s = v.toFixed(decimals);
+          if(sep){ s = Number(s).toLocaleString('en-US'); }
+          return prefix + s + suffix;
+        }
+        if(reduce){ el.textContent = fmt(target); return; }
+        var dur = 1300, start = null;
+        function step(ts){
+          if(start===null) start = ts;
+          var p = Math.min((ts-start)/dur, 1);
+          var eased = 1 - Math.pow(1-p, 3);
+          el.textContent = fmt(target*eased);
+          if(p<1) requestAnimationFrame(step); else el.textContent = fmt(target);
+        }
+        requestAnimationFrame(step);
+      }
+
+      /* ---- chart/meter draw-in ---- */
+      function drawCard(card){
+        // donut segments
+        card.querySelectorAll('.donut .seg').forEach(function(seg){
+          var len = parseFloat(seg.getAttribute('data-len'));
+          var off = parseFloat(seg.getAttribute('data-off'));
+          var C = 276.46;
+          if(reduce){ seg.setAttribute('stroke-dasharray', len+' '+(C-len)); seg.setAttribute('stroke-dashoffset', -off); return; }
+          seg.setAttribute('stroke-dasharray', len+' '+(C-len));
+          requestAnimationFrame(function(){ seg.style.strokeDashoffset = -off; });
+        });
+        // progress meters (fundraiser + leaderboard health bars)
+        card.querySelectorAll('.meter i,.lhealth i').forEach(function(i){
+          var f = i.getAttribute('data-fill');
+          if(reduce){ i.style.width = f+'%'; } else { requestAnimationFrame(function(){ i.style.width = f+'%'; }); }
+        });
+        // counters within
+        card.querySelectorAll('[data-countto]').forEach(animateCount);
+      }
+
+      /* ---- IntersectionObserver: reveal + trigger draw-in once ---- */
+      var reveals = document.querySelectorAll('.reveal');
+      if('IntersectionObserver' in window && !reduce){
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if(e.isIntersecting){
+              e.target.classList.add('in');
+              drawCard(e.target);
+              io.unobserve(e.target);
+            }
+          });
+        }, {threshold:.18, rootMargin:'0px 0px -8% 0px'});
+        reveals.forEach(function(el){ io.observe(el); });
+      } else {
+        // JS-off-ish / reduced: show everything immediately
+        reveals.forEach(function(el){ el.classList.add('in'); drawCard(el); });
+        document.querySelectorAll('[data-countto]').forEach(animateCount);
+      }
+    })();
+  </script>
+
+  <script src="../../assets/proto.js" defer></script>
+</body>
+</html>

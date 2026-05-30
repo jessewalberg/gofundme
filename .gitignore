@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# editor / tooling
+.vscode/
+.idea/
+*.log
+
+# local experiments
+/tmp/

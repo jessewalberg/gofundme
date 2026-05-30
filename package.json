@@ -1,0 +1,10 @@
+{
+  "name": "gofundme-bloom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GoFundMe Bloom — a reimagined GoFundMe (optimized vanilla static site).",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8080"
+  }
+}

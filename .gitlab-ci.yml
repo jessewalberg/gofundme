@@ -1,12 +1,15 @@
-# GitLab Pages — publish the static prototype as-is.
+# GitLab Pages — publish the static site as-is.
 # There is no build step: the site is hand-authored static HTML/CSS/JS, so the
 # job just copies the deliverable into the `public/` directory GitLab Pages serves.
+# (Pages compresses text assets over the wire, which is where the real byte
+# savings come from — so the repo keeps readable, unminified source.)
 pages:
   stage: deploy
   image: alpine:latest
   script:
     - mkdir -p public
-    - cp -r index.html assets directions docs public/
+    - cp index.html fundraiser.html profile.html community.html app.css app.js .nojekyll public/
+    - cp -r assets docs public/
     - echo "Published $(find public -name '*.html' | wc -l) HTML pages."
   publish: public
   pages: true

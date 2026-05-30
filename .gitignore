@@ -6,5 +6,8 @@
 .idea/
 *.log
 
+# node (dev-only: test runner + smoke-test browser driver)
+node_modules/
+
 # local experiments
 /tmp/

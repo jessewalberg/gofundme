@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch Duty — Wildfire Watchers · Community · GoFundMe Bloom</title>
+  <meta name="description" content="Watch Duty — Wildfire Watchers: 48,200 neighbors keeping Northern California ahead of wildfire. Join the garden and watch it grow.">
+
+  <!-- Fonts: Quicksand (rounded display) + Nunito (rounded sub) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@600;700;800&family=Inter:wght@400;500;600&display=optional" rel="stylesheet">
+
+  <style>
+  /* =========================================================================
+     BLOOM — Design System tokens  (shared across profile/fundraiser/community)
+     POV: "Causes grow when communities tend them." Organic, optimistic growth.
+     ========================================================================= */
+  :root{
+    /* ---- Color world: sage/mint, peach, sky, soft multi-stop gradients ---- */
+    --sage-50:#f2faf3;  --sage-100:#e2f4e6;  --sage-200:#c4e9cd;
+    --sage-300:#9bd9ac;  --sage-400:#67c285;  --sage-500:#3da967;
+    --sage-600:#2c8a52;  --sage-700:#236e44;
+
+    --peach-100:#ffeede; --peach-200:#ffd9bc; --peach-300:#ffbf94;
+    --peach-400:#ff9f63; --peach-500:#f5803d;
+
+    --sky-100:#e3f2fb;   --sky-200:#bfe2f6;   --sky-300:#8fcbef;
+    --sky-400:#54acdf;   --sky-500:#2f8fc9;
+
+    --bloom-pink:#ffc4d8; --bloom-violet:#d9c4ff; --bloom-sun:#ffe39a;
+
+    --ink:#1f3a2c;            /* deep mossy near-black for text */
+    --ink-soft:#4a6356;
+    --ink-faint:#7a9183;
+    --paper:#fbfdf8;          /* warm off-white canvas */
+    --paper-card:#ffffff;
+    --line:#e6efe6;
+
+    /* ---- Soft multi-stop gradient meshes ---- */
+    --mesh-1:radial-gradient(120% 120% at 8% 6%, var(--bloom-sun) 0%, transparent 42%),
+             radial-gradient(120% 120% at 96% 0%, var(--bloom-pink) 0%, transparent 40%),
+             radial-gradient(140% 140% at 80% 100%, var(--sky-200) 0%, transparent 46%),
+             radial-gradient(130% 130% at 0% 100%, var(--sage-200) 0%, transparent 48%);
+    --grad-cta:linear-gradient(135deg, var(--sage-400) 0%, var(--sage-500) 48%, var(--sage-600) 100%);
+    --grad-peach:linear-gradient(135deg, var(--peach-300), var(--peach-500));
+    --grad-sky:linear-gradient(135deg, var(--sky-300), var(--sky-500));
+
+    /* ---- Type scale (fluid via clamp) ---- */
+    --font-display:'Quicksand', ui-rounded, 'Segoe UI Rounded', system-ui, sans-serif;
+    --font-sub:'Nunito', ui-rounded, system-ui, sans-serif;
+    --font-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --fs-900:clamp(2.6rem, 1.7rem + 4.4vw, 4.6rem);
+    --fs-800:clamp(2.05rem, 1.5rem + 2.6vw, 3.1rem);
+    --fs-700:clamp(1.55rem, 1.25rem + 1.5vw, 2.1rem);
+    --fs-600:clamp(1.25rem, 1.1rem + 0.8vw, 1.55rem);
+    --fs-500:1.12rem;
+    --fs-400:1rem;
+    --fs-300:0.875rem;
+    --fs-200:0.78rem;
+
+    /* ---- Spacing scale ---- */
+    --sp-1:4px;  --sp-2:8px;  --sp-3:12px; --sp-4:16px; --sp-5:24px;
+    --sp-6:32px; --sp-7:48px; --sp-8:64px; --sp-9:96px; --sp-10:128px;
+
+    /* ---- Radii: soft, organic ---- */
+    --r-sm:14px; --r-md:22px; --r-lg:30px; --r-xl:42px; --r-pill:999px;
+    --r-blob:62% 38% 54% 46% / 56% 44% 56% 44%;
+
+    /* ---- Shadows: soft, lifted, tinted ---- */
+    --sh-sm:0 4px 14px rgba(44,138,82,.08);
+    --sh-md:0 14px 34px -12px rgba(44,138,82,.18);
+    --sh-lg:0 28px 60px -22px rgba(44,138,82,.26);
+    --sh-pop:0 10px 0 rgba(35,110,68,.14);
+
+    --maxw:1200px;
+    --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+  }
+
+  /* ---------------------------------------------------------------- reset */
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    font-size:var(--fs-400);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ul{margin:0;padding:0;list-style:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none}
+  :focus-visible{outline:3px solid var(--sage-400);outline-offset:3px;border-radius:6px}
+
+  .wrap{width:min(100% - 2.6rem, var(--maxw));margin-inline:auto}
+  .eyebrow{font-family:var(--font-sub);font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    font-size:var(--fs-200);color:var(--sage-600)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);border:0}
+
+  /* ---------------------------------------------------------------- buttons */
+  .btn{display:inline-flex;align-items:center;gap:.55em;font-family:var(--font-sub);font-weight:800;
+    font-size:var(--fs-400);padding:.78em 1.5em;border-radius:var(--r-pill);
+    transition:transform .28s var(--ease-bounce), box-shadow .28s var(--ease-bounce), background .2s;
+    white-space:nowrap;line-height:1}
+  .btn-primary{background:var(--grad-cta);color:#fff;box-shadow:var(--sh-md)}
+  .btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:var(--sh-lg)}
+  .btn-primary:active{transform:translateY(-1px) scale(.99)}
+  .btn-ghost{background:var(--paper-card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sage-200)}
+  .btn-ghost:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 2px var(--sage-300), var(--sh-sm)}
+  .btn-peach{background:var(--grad-peach);color:#5a2d10;box-shadow:var(--sh-md)}
+  .btn-peach:hover{transform:translateY(-3px) scale(1.02);box-shadow:var(--sh-lg)}
+  .btn-sm{padding:.6em 1.1em;font-size:var(--fs-300)}
+
+  /* ================================================================ HEADER */
+  .site-header{position:sticky;top:0;z-index:60;background:rgba(251,253,248,.82);
+    backdrop-filter:saturate(1.3) blur(14px);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;gap:var(--sp-5);padding:.85rem 0}
+  /* Reimagined wordmark: GoFundMe with a sprouting leaf growing from the "o" */
+  .brand{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-display);
+    font-weight:700;font-size:1.4rem;color:var(--ink);letter-spacing:-.02em}
+  .brand .leaf{transition:transform .4s var(--ease-bounce)}
+  .brand:hover .leaf{transform:rotate(-12deg) translateY(-2px)}
+  .brand b{color:var(--sage-600);font-weight:700}
+  .main-nav{display:flex;align-items:center;gap:var(--sp-2);margin-left:var(--sp-4)}
+  .main-nav a{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-300);color:var(--ink-soft);
+    padding:.5em .9em;border-radius:var(--r-pill);transition:background .2s,color .2s}
+  .main-nav a:hover{background:var(--sage-100);color:var(--sage-700)}
+  .header-cta{margin-left:auto;display:flex;align-items:center;gap:var(--sp-3)}
+  .signin{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-300);color:var(--ink-soft)}
+  .signin:hover{color:var(--sage-700)}
+  .nav-toggle{display:none}
+
+  /* ================================================================ HERO */
+  .hero{position:relative;padding:var(--sp-8) 0 var(--sp-7);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:var(--mesh-1);opacity:.6;z-index:-2}
+  .hero-blobs{position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .blob{position:absolute;filter:blur(2px);opacity:.5}
+  .blob.b1{width:420px;height:420px;top:-120px;right:-80px;
+    background:radial-gradient(circle at 35% 35%, var(--bloom-pink), transparent 70%)}
+  .blob.b2{width:320px;height:320px;bottom:-140px;left:-90px;
+    background:radial-gradient(circle at 50% 50%, var(--sky-200), transparent 70%)}
+  .blob.b3{width:240px;height:240px;top:30%;left:42%;
+    background:radial-gradient(circle at 50% 50%, var(--bloom-sun), transparent 70%);opacity:.35}
+
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-7);align-items:center}
+
+  /* Community identity */
+  .comm-card{display:flex;flex-direction:column;gap:var(--sp-4)}
+  .comm-top{display:flex;align-items:flex-start;gap:var(--sp-5)}
+  .comm-crest{position:relative;flex:none;width:118px;height:118px}
+  .comm-crest svg{width:100%;height:100%;display:block;
+    filter:drop-shadow(0 14px 26px rgba(44,138,82,.28));
+    animation:bob 6s var(--ease-bounce) infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-1.5deg)}}
+  .verified-pip{position:absolute;right:-4px;bottom:2px;width:38px;height:38px;
+    background:var(--grad-sky);border-radius:50%;display:grid;place-items:center;color:#fff;
+    box-shadow:0 6px 14px rgba(47,143,201,.4), 0 0 0 4px var(--paper)}
+  .verified-pip svg{width:20px;height:20px;filter:none;animation:none}
+
+  .name-row{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem var(--sp-3)}
+  .name-row h1{font-size:var(--fs-800)}
+  .vbadge{display:inline-flex;align-items:center;gap:.4em;font-family:var(--font-sub);font-weight:800;
+    font-size:var(--fs-200);color:var(--sage-700);background:var(--sage-100);
+    padding:.32em .8em;border-radius:var(--r-pill)}
+  .tagline{font-family:var(--font-sub);font-weight:700;color:var(--ink-soft);font-size:var(--fs-500);
+    display:flex;flex-wrap:wrap;gap:.45em;align-items:center}
+  .tagline .dot{width:5px;height:5px;border-radius:50%;background:var(--sage-300)}
+  .since{display:inline-flex;align-items:center;gap:.45em;font-size:var(--fs-300);color:var(--ink-faint);
+    font-family:var(--font-sub);font-weight:700}
+  .mission-line{font-family:var(--font-sub);font-weight:600;color:var(--ink-soft);font-size:var(--fs-500);
+    line-height:1.6;max-width:48ch}
+  .hero-actions{display:flex;gap:var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-2)}
+
+  /* ---- Live community stat chips in hero ---- */
+  .stat-chips{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-2)}
+  .chip{display:inline-flex;flex-direction:column;gap:2px;background:var(--paper-card);
+    border:1px solid var(--line);border-radius:var(--r-md);padding:.7em 1.1em;box-shadow:var(--sh-sm)}
+  .chip .num{font-family:var(--font-display);font-weight:700;font-size:var(--fs-600);line-height:1;color:var(--ink)}
+  .chip .lbl{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-200);color:var(--ink-soft);
+    display:inline-flex;align-items:center;gap:.4em}
+  .chip.live .lbl{color:var(--sage-700)}
+  .chip .pulse{width:7px;height:7px;border-radius:50%;background:var(--sage-500);
+    box-shadow:0 0 0 0 rgba(61,169,103,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,169,103,0)}100%{box-shadow:0 0 0 0 rgba(61,169,103,0)}}
+
+  /* ===== SIGNATURE: the Growth Garden (community scale) ===== */
+  .garden{position:relative;background:linear-gradient(180deg,#fff 0%, var(--sage-50) 100%);
+    border-radius:var(--r-xl);padding:var(--sp-6) var(--sp-5) 0;box-shadow:var(--sh-lg);
+    border:1px solid var(--line);overflow:hidden}
+  .garden-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+  .garden-head h2{font-size:var(--fs-600)}
+  .garden-head .eyebrow{display:block;margin-bottom:2px}
+  .garden-svg{width:100%;height:auto;display:block}
+  .stem{transform-box:fill-box;transform-origin:bottom center;transform:scaleY(0);opacity:0;
+    animation:grow 1.1s var(--ease-bounce) forwards}
+  /* Blooms keep their SVG translate() position; animate with the independent `scale`
+     property so the scale no longer overrides (and wipes out) the translate attribute. */
+  .bloom-head{transform-box:fill-box;transform-origin:center;scale:0;opacity:0;
+    animation:pop .6s var(--ease-bounce) forwards}
+  .g1{animation-delay:.15s}.g2{animation-delay:.4s}.g3{animation-delay:.65s}.g4{animation-delay:.9s}.g5{animation-delay:1.15s}.g6{animation-delay:1.4s}
+  .gb1{animation-delay:.8s}.gb2{animation-delay:1.05s}.gb3{animation-delay:1.3s}.gb4{animation-delay:1.55s}.gb5{animation-delay:1.8s}.gb6{animation-delay:2.05s}
+  @keyframes grow{to{transform:scaleY(1);opacity:1}}
+  @keyframes pop{0%{scale:0}70%{scale:1.18}100%{scale:1;opacity:1}}
+  .water-note{display:flex;align-items:center;gap:.5em;justify-content:center;text-align:center;
+    font-family:var(--font-sub);font-weight:700;font-size:var(--fs-300);color:var(--sage-700);
+    background:var(--sage-100);margin:var(--sp-4) calc(-1*var(--sp-5)) 0;padding:.7em var(--sp-5)}
+
+  /* ================================================================ SECTIONS */
+  .section{padding:var(--sp-7) 0}
+  .section-head{margin-bottom:var(--sp-6);max-width:54ch}
+  .section-head h2{font-size:var(--fs-700);margin-top:.3em}
+  .section-head p{color:var(--ink-soft);margin-top:.5em;font-size:var(--fs-500)}
+
+  /* ---- Repeat-visit "what changed" band ---- */
+  .since-band{position:relative;background:linear-gradient(135deg,var(--sage-50),#fff 60%, var(--peach-100));
+    border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-5) var(--sp-6);
+    box-shadow:var(--sh-md);display:flex;align-items:center;gap:var(--sp-5);flex-wrap:wrap}
+  .since-band .seed{flex:none;width:54px;height:54px;border-radius:50%;background:var(--grad-cta);
+    display:grid;place-items:center;color:#fff;box-shadow:var(--sh-sm)}
+  .since-band .seed svg{width:28px;height:28px}
+  .since-band .body{flex:1;min-width:240px}
+  .since-band h3{font-size:var(--fs-600);margin-bottom:.2em}
+  .since-band p{font-family:var(--font-sub);font-weight:600;color:var(--ink-soft);font-size:var(--fs-400)}
+  .since-band .streak{flex:none;text-align:center;font-family:var(--font-sub)}
+  .since-band .streak .n{font-family:var(--font-display);font-weight:700;font-size:var(--fs-700);color:var(--sage-600);line-height:1}
+  .since-band .streak .l{font-weight:700;font-size:var(--fs-200);color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em}
+  .changed-list{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-3)}
+  .changed-list li{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-300);color:var(--sage-700);
+    background:var(--sage-100);padding:.34em .9em;border-radius:var(--r-pill)}
+  .changed-list li.peach{color:var(--peach-500);background:var(--peach-100)}
+  .changed-list li.sky{color:var(--sky-500);background:var(--sky-100)}
+
+  /* ---- Collective impact stats ---- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
+  .stat{position:relative;background:var(--paper-card);border-radius:var(--r-md);padding:var(--sp-5);
+    border:1px solid var(--line);box-shadow:var(--sh-sm);transition:transform .3s var(--ease-bounce),box-shadow .3s}
+  .stat:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+  .stat:nth-child(1){background:linear-gradient(160deg,#fff,var(--sage-50))}
+  .stat:nth-child(2){background:linear-gradient(160deg,#fff,var(--peach-100))}
+  .stat:nth-child(3){background:linear-gradient(160deg,#fff,var(--sky-100))}
+  .stat .num{font-family:var(--font-display);font-weight:700;font-size:var(--fs-700);color:var(--ink);
+    letter-spacing:-.02em;line-height:1}
+  .stat .lbl{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-300);color:var(--ink-soft);margin-top:.3em}
+  .stat .ic{font-size:1.2rem}
+
+  /* ---- Fundraiser cards (organic, asymmetric) ---- */
+  .funds{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--sp-5)}
+  .fund{grid-column:span 4;background:var(--paper-card);border-radius:var(--r-lg);overflow:hidden;
+    box-shadow:var(--sh-md);border:1px solid var(--line);display:flex;flex-direction:column;
+    transition:transform .3s var(--ease-bounce),box-shadow .3s}
+  .fund.feature{grid-column:span 6}
+  .fund:last-child{grid-column:span 6}
+  a.fund:hover, .fund:hover{transform:translateY(-6px);box-shadow:var(--sh-lg)}
+  .fund-art{height:128px;position:relative;overflow:hidden}
+  .fund-art svg{position:absolute;inset:0;width:100%;height:100%}
+  .fund-tag{position:absolute;top:var(--sp-3);left:var(--sp-3);font-family:var(--font-sub);font-weight:800;
+    font-size:var(--fs-200);padding:.32em .8em;border-radius:var(--r-pill);background:#fff;color:var(--sage-700);
+    box-shadow:var(--sh-sm);display:inline-flex;align-items:center;gap:.4em}
+  .fund-tag.funded{color:var(--sky-500)}
+  .fund-tag .pulse{width:7px;height:7px;border-radius:50%;background:var(--sage-500);
+    box-shadow:0 0 0 0 rgba(61,169,103,.6);animation:pulse 2s infinite}
+  .fund-body{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3);flex:1}
+  .fund-body h3{font-size:var(--fs-600);line-height:1.18}
+  .fund.feature .fund-body h3{font-size:var(--fs-700)}
+  .progress{margin-top:auto}
+  .bar{height:12px;background:var(--sage-100);border-radius:var(--r-pill);overflow:hidden;position:relative}
+  .bar > i{display:block;height:100%;border-radius:var(--r-pill);background:var(--grad-cta);
+    width:var(--p,0%);transition:width 1.4s var(--ease-bounce)}
+  .bar.peach > i{background:var(--grad-peach)}
+  .bar.sky > i{background:var(--grad-sky)}
+  .fund-meta{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3);
+    font-family:var(--font-sub);font-weight:700;font-size:var(--fs-300);color:var(--ink-soft)}
+  .fund-meta b{font-family:var(--font-display);font-weight:700;color:var(--ink);font-size:var(--fs-500)}
+  .fund-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);
+    font-size:var(--fs-300);color:var(--ink-faint);font-family:var(--font-sub);font-weight:700}
+  .grow-link{color:var(--sage-700);font-weight:800;display:inline-flex;align-items:center;gap:.35em;transition:gap .25s}
+  .fund:hover .grow-link{gap:.6em}
+  .donate-row{display:flex;justify-content:flex-end;margin-top:var(--sp-2)}
+
+  /* ---- Two-column body grid (leaderboard + events) ---- */
+  .grid-2{display:grid;grid-template-columns:1.05fr 1fr;gap:var(--sp-6);align-items:start}
+
+  /* ---- Leaderboard ---- */
+  .board{background:linear-gradient(165deg,#fff,var(--sage-50));border-radius:var(--r-lg);
+    padding:var(--sp-6);box-shadow:var(--sh-md);border:1px solid var(--line)}
+  .board h2{font-size:var(--fs-600)}
+  .board .sub{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-300);color:var(--ink-faint);margin-top:.2em}
+  .ranks{margin-top:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-2)}
+  .rank{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);
+    background:var(--paper-card);border:1px solid var(--line);transition:transform .3s var(--ease-bounce),box-shadow .3s}
+  .rank:hover{transform:translateX(4px);box-shadow:var(--sh-sm)}
+  a.rank:hover{transform:translateX(4px) translateY(-2px)}
+  .rank .pos{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--font-display);font-weight:700;font-size:var(--fs-300);color:var(--ink-soft);
+    background:var(--sage-100)}
+  .rank.gold .pos{background:linear-gradient(135deg,#ffe39a,#f5b53d);color:#5a3d00;box-shadow:var(--sh-sm)}
+  .rank.silver .pos{background:linear-gradient(135deg,#eef2f1,#c8d6cf);color:#39463f}
+  .rank.bronze .pos{background:linear-gradient(135deg,var(--peach-200),var(--peach-400));color:#5a2d10}
+  .rank .face{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+    color:#fff;font-family:var(--font-display);font-weight:700;font-size:var(--fs-300);box-shadow:var(--sh-sm)}
+  .rank .who{flex:1;min-width:0}
+  .rank .who .nm{font-family:var(--font-sub);font-weight:800;font-size:var(--fs-400);color:var(--ink);
+    display:inline-flex;align-items:center;gap:.4em}
+  .rank .who .nm .lead{font-size:var(--fs-200);font-weight:800;color:var(--sage-700);
+    background:var(--sage-100);padding:.18em .6em;border-radius:var(--r-pill)}
+  .rank .who .sub2{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-200);color:var(--ink-faint)}
+  .rank .actions{font-family:var(--font-display);font-weight:700;font-size:var(--fs-500);color:var(--sage-600);flex:none}
+  .rank .actions span{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-200);color:var(--ink-faint)}
+
+  /* ---- Events ---- */
+  .events{background:var(--paper-card);border-radius:var(--r-lg);padding:var(--sp-6);
+    box-shadow:var(--sh-md);border:1px solid var(--line)}
+  .events h2{font-size:var(--fs-600)}
+  .events .sub{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-300);color:var(--ink-faint);margin-top:.2em}
+  .event-list{margin-top:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-4)}
+  .event{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-4);border-radius:var(--r-md);
+    border:1px solid var(--line);background:linear-gradient(160deg,#fff,var(--sage-50));
+    transition:transform .3s var(--ease-bounce),box-shadow .3s}
+  .event:hover{transform:translateY(-3px);box-shadow:var(--sh-sm)}
+  .event:nth-child(2){background:linear-gradient(160deg,#fff,var(--peach-100))}
+  .event:nth-child(3){background:linear-gradient(160deg,#fff,var(--sky-100))}
+  .event .cal{flex:none;width:58px;text-align:center;background:#fff;border-radius:var(--r-sm);
+    padding:.4em 0;box-shadow:var(--sh-sm);border:1px solid var(--line)}
+  .event .cal .mo{font-family:var(--font-sub);font-weight:800;font-size:var(--fs-200);text-transform:uppercase;
+    letter-spacing:.08em;color:var(--peach-500)}
+  .event .cal .dy{font-family:var(--font-display);font-weight:700;font-size:var(--fs-700);line-height:1;color:var(--ink)}
+  .event .info{flex:1;min-width:0}
+  .event .info h3{font-size:var(--fs-500)}
+  .event .info p{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-300);color:var(--ink-faint)}
+
+  /* ---- Discussion wall ---- */
+  .wall{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--sp-6);align-items:start}
+  .posts{display:flex;flex-direction:column;gap:var(--sp-4)}
+  .post{background:var(--paper-card);border-radius:var(--r-lg);padding:var(--sp-5);
+    border:1px solid var(--line);box-shadow:var(--sh-sm);display:flex;gap:var(--sp-4);
+    transition:transform .3s var(--ease-bounce),box-shadow .3s}
+  .post:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+  .post .face{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    color:#fff;font-family:var(--font-display);font-weight:700;font-size:var(--fs-400);box-shadow:var(--sh-sm)}
+  .post .pbody{flex:1;min-width:0}
+  .post .phead{display:flex;align-items:baseline;gap:var(--sp-3);flex-wrap:wrap}
+  .post .phead .nm{font-family:var(--font-sub);font-weight:800;font-size:var(--fs-400);color:var(--ink)}
+  .post .phead time{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-200);color:var(--ink-faint)}
+  .post .ptext{font-family:var(--font-sub);font-weight:600;color:var(--ink-soft);font-size:var(--fs-400);margin-top:.25em}
+  /* composer */
+  .composer{background:linear-gradient(160deg,#fff,var(--sage-50));border-radius:var(--r-lg);
+    padding:var(--sp-5);border:1px solid var(--line);box-shadow:var(--sh-md)}
+  .composer h3{font-size:var(--fs-500);margin-bottom:var(--sp-3)}
+  .composer .field{width:100%;border:1px solid var(--sage-200);background:#fff;border-radius:var(--r-md);
+    padding:var(--sp-4);font-family:var(--font-body);font-size:var(--fs-400);color:var(--ink);resize:vertical;
+    min-height:88px}
+  .composer .field::placeholder{color:var(--ink-faint)}
+  .composer .crow{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3)}
+  .composer .hint{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-200);color:var(--ink-faint)}
+
+  /* ---- Moderators ---- */
+  .mods{background:var(--paper-card);border-radius:var(--r-lg);padding:var(--sp-6);
+    box-shadow:var(--sh-md);border:1px solid var(--line)}
+  .mods h2{font-size:var(--fs-600)}
+  .mods .sub{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-300);color:var(--ink-faint);margin-top:.2em}
+  .mod-list{margin-top:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3)}
+  .mod{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-3);border-radius:var(--r-md);
+    transition:background .2s,transform .3s var(--ease-bounce)}
+  .mod:hover{background:var(--sage-50);transform:translateX(3px)}
+  .mod .face{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    color:#fff;font-family:var(--font-display);font-weight:700;font-size:var(--fs-300);box-shadow:var(--sh-sm)}
+  .mod .who .nm{font-family:var(--font-sub);font-weight:800;font-size:var(--fs-400);color:var(--ink)}
+  .mod .who .role{font-family:var(--font-sub);font-weight:700;font-size:var(--fs-200);color:var(--ink-faint)}
+  .mod .who .role.lead{color:var(--sage-700)}
+
+  /* ---- Sticker badges (reused motif) ---- */
+  .badges{display:flex;flex-wrap:wrap;gap:var(--sp-4)}
+  .sticker{position:relative;display:inline-flex;align-items:center;gap:.6em;
+    font-family:var(--font-sub);font-weight:800;font-size:var(--fs-400);color:var(--ink);
+    background:var(--paper-card);padding:.7em 1.2em .7em .8em;border-radius:var(--r-pill);
+    box-shadow:var(--sh-pop), var(--sh-sm);border:2px solid #fff;
+    transform:rotate(var(--rot,-2deg));transition:transform .3s var(--ease-bounce)}
+  .sticker:hover{transform:rotate(0deg) scale(1.06)}
+  .sticker .disc{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+  .sticker:nth-child(1){--rot:-3deg} .sticker:nth-child(1) .disc{background:var(--grad-peach)}
+  .sticker:nth-child(2){--rot:2deg}  .sticker:nth-child(2) .disc{background:var(--grad-cta)}
+  .sticker:nth-child(3){--rot:-1.5deg} .sticker:nth-child(3) .disc{background:var(--grad-sky)}
+  .sticker .disc svg{width:20px;height:20px}
+
+  /* ---- Join CTA band ---- */
+  .join-band{position:relative;text-align:center;background:var(--grad-cta);color:#fff;
+    border-radius:var(--r-xl);padding:var(--sp-8) var(--sp-6);overflow:hidden;box-shadow:var(--sh-lg)}
+  .join-band::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 120% at 12% 8%, rgba(255,227,154,.5), transparent 45%),
+               radial-gradient(120% 120% at 90% 100%, rgba(143,203,239,.45), transparent 48%);opacity:.7}
+  .join-band > *{position:relative}
+  .join-band h2{font-size:var(--fs-800);max-width:18ch;margin:0 auto}
+  .join-band p{font-family:var(--font-sub);font-weight:600;font-size:var(--fs-500);max-width:50ch;
+    margin:var(--sp-4) auto 0;color:rgba(255,255,255,.94)}
+  .join-band .actions{display:flex;gap:var(--sp-3);justify-content:center;flex-wrap:wrap;margin-top:var(--sp-6)}
+  .btn-on-cta{background:#fff;color:var(--sage-700)}
+  .btn-on-cta:hover{transform:translateY(-3px) scale(1.02);box-shadow:var(--sh-lg)}
+  .btn-ghost-cta{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+  .btn-ghost-cta:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 2px #fff}
+
+  /* ================================================================ FOOTER */
+  .site-footer{position:relative;margin-top:var(--sp-9);padding:var(--sp-9) 0 var(--sp-8);
+    background:linear-gradient(180deg,var(--paper) 0%, var(--sage-50) 40%, var(--sage-100) 100%);overflow:hidden}
+  .footer-wave{position:absolute;top:-1px;left:0;width:100%;height:60px;display:block}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--sp-6);align-items:start}
+  .footer-brand .brand{font-size:1.5rem;margin-bottom:var(--sp-3)}
+  .footer-brand p{color:var(--ink-soft);font-family:var(--font-sub);font-weight:600;max-width:34ch}
+  .footer-col h4{font-family:var(--font-sub);font-weight:800;font-size:var(--fs-300);text-transform:uppercase;
+    letter-spacing:.08em;color:var(--sage-700);margin-bottom:var(--sp-4)}
+  .footer-col a{display:block;color:var(--ink-soft);font-size:var(--fs-300);padding:.34em 0;
+    font-family:var(--font-sub);font-weight:600;transition:color .2s,transform .2s}
+  .footer-col a:hover{color:var(--sage-700);transform:translateX(3px)}
+  .footer-bottom{margin-top:var(--sp-7);padding-top:var(--sp-5);border-top:1px solid var(--sage-200);
+    display:flex;flex-wrap:wrap;gap:var(--sp-4);justify-content:space-between;align-items:center;
+    font-family:var(--font-sub);font-weight:600;font-size:var(--fs-300);color:var(--ink-faint)}
+  /* keep ~64px clear at bottom-left for proto navigator */
+  .footer-bottom{padding-left:72px}
+
+  /* ================================================================ RESPONSIVE */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:var(--sp-6)}
+    .stats{grid-template-columns:1fr 1fr}
+    .fund,.fund.feature,.fund:last-child{grid-column:span 6}
+    .grid-2{grid-template-columns:1fr}
+    .wall{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .nav-toggle{display:inline-flex}
+    .main-nav{display:none}
+    .header-cta .signin{display:none}
+    .comm-top{flex-direction:column;align-items:flex-start;gap:var(--sp-4)}
+    .stats{grid-template-columns:1fr}
+    .funds{display:flex;flex-direction:column}
+    .fund,.fund.feature,.fund:last-child{grid-column:auto}
+    .since-band{flex-direction:column;align-items:flex-start}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .footer-brand{grid-column:1 / -1}
+  }
+
+  /* ================================================================ REDUCED MOTION */
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .stem{transform:scaleY(1);opacity:1}
+    .bloom-head{scale:1;opacity:1}
+    .bar > i{width:var(--p,0%)}
+  }
+  </style>
+  <link rel="stylesheet" href="bloom.css">
+</head>
+
+<body data-direction="05" data-direction-name="Bloom" data-page="community">
+
+  <!-- =================================================== SHARED HEADER -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html" aria-label="GoFundMe Bloom — home">
+        <!-- Reimagined wordmark: a leaf sprouts where giving grows -->
+        <svg class="leaf" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#67c285"/><stop offset="1" stop-color="#2c8a52"/>
+          </linearGradient></defs>
+          <path d="M13 24C13 14 6 11 3 5c8-1 16 2 16 12 0 4-3 7-6 7z" fill="url(#lf)"/>
+          <path d="M13 23C11 17 8 13 5 10" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>
+          <circle cx="20" cy="5" r="2.4" fill="#ffbf94"/>
+        </svg>
+        <span>Go<b>Fund</b>Me</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="../../index.html" data-track="nav_internal" data-prop-to="discover">Discover</a>
+        <a href="../../index.html" data-track="nav_internal" data-prop-to="how-it-works">How it works</a>
+        <a href="../../index.html" data-track="nav_internal" data-prop-to="signin" class="signin-nav">Sign in</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="signin" href="../../index.html">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="./fundraiser.html"
+           data-track="nav_internal" data-prop-to="fundraiser">Start a fundraiser</a>
+        <button class="btn btn-ghost btn-sm nav-toggle" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================== HERO -->
+    <section class="hero" aria-labelledby="comm-name">
+      <div class="hero-blobs" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      </div>
+      <div class="wrap hero-grid">
+
+        <!-- Community identity -->
+        <div class="comm-card">
+          <p class="eyebrow">Community Garden</p>
+          <div class="comm-top">
+            <div class="comm-crest">
+              <!-- Generative blob crest with initials -->
+              <svg viewBox="0 0 120 120" role="img" aria-label="Watch Duty — Wildfire Watchers crest">
+                <defs>
+                  <linearGradient id="cr" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#9bd9ac"/><stop offset=".5" stop-color="#54acdf"/>
+                    <stop offset="1" stop-color="#ffe39a"/>
+                  </linearGradient>
+                </defs>
+                <path d="M60 6c30-4 56 18 54 50-2 30-26 60-56 58C30 112 4 90 6 58 8 28 30 10 60 6z" fill="url(#cr)"/>
+                <text x="60" y="74" text-anchor="middle" font-family="Quicksand, sans-serif"
+                  font-size="40" font-weight="700" fill="#fff">WD</text>
+              </svg>
+              <span class="verified-pip" aria-hidden="true" title="Verified 501(c)(3)">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="#fff"
+                  stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </div>
+
+            <div>
+              <div class="name-row">
+                <h1 id="comm-name">Watch Duty — Wildfire Watchers</h1>
+                <span class="vbadge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="3"
+                      stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Verified 501(c)(3)
+                </span>
+              </div>
+              <p class="tagline">
+                Wildfire watch network <span class="dot" aria-hidden="true"></span>
+                Northern California <span class="dot" aria-hidden="true"></span>
+                6 counties covered
+              </p>
+              <p class="since" style="margin-top:.6em">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+                Tending this garden together since 2020
+              </p>
+            </div>
+          </div>
+
+          <p class="mission-line">
+            A volunteer community keeping Northern California ahead of wildfire — sharing real-time
+            intel, funding life-saving tools, and showing up for each other.
+          </p>
+
+          <!-- Headline community stats -->
+          <div class="stat-chips" aria-label="Community at a glance">
+            <span class="chip">
+              <span class="num" data-countup data-to="48200" data-format="comma">48,200</span>
+              <span class="lbl">members tending</span>
+            </span>
+            <span class="chip live">
+              <span class="num" data-countup data-to="1240" data-format="comma">1,240</span>
+              <span class="lbl"><span class="pulse" aria-hidden="true"></span>online now</span>
+            </span>
+            <span class="chip">
+              <span class="num" data-countup data-to="312">312</span>
+              <span class="lbl">active watchers</span>
+            </span>
+            <span class="chip">
+              <span class="num" data-countup data-to="6">6</span>
+              <span class="lbl">counties covered</span>
+            </span>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button"
+              data-track="community_join_click" data-prop-community="watch-duty">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+              Join &amp; help it grow
+            </button>
+            <button class="btn btn-ghost" type="button"
+              data-track="follow_organizer_click" data-prop-who="watch-duty">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21C7 17 4 13 4 9a4 4 0 018-1 4 4 0 018 1c0 4-3 8-8 12z" stroke="currentColor"
+                  stroke-width="2" stroke-linejoin="round"/></svg>
+              Follow
+            </button>
+          </div>
+        </div>
+
+        <!-- ===== SIGNATURE: the community Growth Garden (one bloom per fundraiser) ===== -->
+        <aside class="garden" aria-labelledby="garden-h">
+          <div class="garden-head">
+            <div>
+              <span class="eyebrow">Our shared garden</span>
+              <h2 id="garden-h">14 causes, blooming</h2>
+            </div>
+            <span class="vbadge" style="background:var(--peach-100);color:var(--peach-500)">🌱 Growing</span>
+          </div>
+
+          <svg class="garden-svg" viewBox="0 0 320 170" role="img"
+            aria-label="An illustrated community garden where each flower is a fundraiser the watchers tend together.">
+            <!-- soft ground -->
+            <ellipse cx="160" cy="166" rx="170" ry="20" fill="#dcefe0"/>
+            <rect x="0" y="160" width="320" height="12" fill="#cdeed3"/>
+            <!-- stems (six visible blooms standing in for the garden's 14 causes) -->
+            <path class="stem g1" d="M34 160 C30 134 38 122 34 102" stroke="#3da967" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path class="stem g2" d="M88 160 C84 126 94 110 88 86" stroke="#3da967" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path class="stem g3" d="M142 160 C138 120 148 102 142 76" stroke="#3da967" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path class="stem g4" d="M196 160 C200 124 190 106 196 80" stroke="#3da967" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path class="stem g5" d="M248 160 C252 128 244 112 248 90" stroke="#3da967" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path class="stem g6" d="M292 160 C296 136 288 124 292 106" stroke="#3da967" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- leaves -->
+            <path class="stem g2" d="M88 124c-12-2-18-10-16-18 9 1 16 7 16 18z" fill="#67c285"/>
+            <path class="stem g4" d="M196 116c12-2 18-10 16-18-9 1-16 7-16 18z" fill="#67c285"/>
+            <!-- blooms -->
+            <g class="bloom-head gb1" style="transform-box:fill-box;transform-origin:center" transform="translate(34 98)">
+              <circle r="8" cx="0" cy="-12" fill="#ffc4d8"/><circle r="8" cx="12" cy="0" fill="#ffc4d8"/>
+              <circle r="8" cx="0" cy="12" fill="#ffc4d8"/><circle r="8" cx="-12" cy="0" fill="#ffc4d8"/>
+              <circle r="6" cx="0" cy="0" fill="#ffe39a"/>
+            </g>
+            <g class="bloom-head gb2" style="transform-box:fill-box;transform-origin:center" transform="translate(88 82)">
+              <circle r="9" cx="0" cy="-13" fill="#ffbf94"/><circle r="9" cx="13" cy="0" fill="#ffbf94"/>
+              <circle r="9" cx="0" cy="13" fill="#ffbf94"/><circle r="9" cx="-13" cy="0" fill="#ffbf94"/>
+              <circle r="6" cx="0" cy="0" fill="#f5803d"/>
+            </g>
+            <g class="bloom-head gb3" style="transform-box:fill-box;transform-origin:center" transform="translate(142 72)">
+              <circle r="10" cx="0" cy="-14" fill="#8fcbef"/><circle r="10" cx="14" cy="0" fill="#8fcbef"/>
+              <circle r="10" cx="0" cy="14" fill="#8fcbef"/><circle r="10" cx="-14" cy="0" fill="#8fcbef"/>
+              <circle r="7" cx="0" cy="0" fill="#fff"/><circle r="4" cx="0" cy="0" fill="#2f8fc9"/>
+            </g>
+            <g class="bloom-head gb4" style="transform-box:fill-box;transform-origin:center" transform="translate(196 76)">
+              <circle r="9" cx="0" cy="-13" fill="#ffc4d8"/><circle r="9" cx="13" cy="0" fill="#ffc4d8"/>
+              <circle r="9" cx="0" cy="13" fill="#ffc4d8"/><circle r="9" cx="-13" cy="0" fill="#ffc4d8"/>
+              <circle r="6" cx="0" cy="0" fill="#fff"/><circle r="4" cx="0" cy="0" fill="#ffe39a"/>
+            </g>
+            <g class="bloom-head gb5" style="transform-box:fill-box;transform-origin:center" transform="translate(248 86)">
+              <circle r="8" cx="0" cy="-12" fill="#d9c4ff"/><circle r="8" cx="12" cy="0" fill="#d9c4ff"/>
+              <circle r="8" cx="0" cy="12" fill="#d9c4ff"/><circle r="8" cx="-12" cy="0" fill="#d9c4ff"/>
+              <circle r="6" cx="0" cy="0" fill="#fff"/><circle r="3.5" cx="0" cy="0" fill="#a17fff"/>
+            </g>
+            <g class="bloom-head gb6" style="transform-box:fill-box;transform-origin:center" transform="translate(292 102)">
+              <circle r="8" cx="0" cy="-12" fill="#67c285"/><circle r="8" cx="12" cy="0" fill="#67c285"/>
+              <circle r="8" cx="0" cy="12" fill="#67c285"/><circle r="8" cx="-12" cy="0" fill="#67c285"/>
+              <circle r="6" cx="0" cy="0" fill="#ffe39a"/>
+            </g>
+            <!-- a little sun -->
+            <circle cx="294" cy="24" r="13" fill="#ffe39a"/>
+          </svg>
+
+          <p class="water-note" data-visit-line>
+            💧 Come back tomorrow to watch the garden grow a little more.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================== REPEAT-VISIT HOOK -->
+    <section class="section" aria-labelledby="since-h" style="padding-top:0">
+      <div class="wrap">
+        <div class="since-band">
+          <span class="seed" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 21C7 17 4 13 4 9a4 4 0 018-1 4 4 0 018 1c0 4-3 8-8 12z" fill="#fff"/></svg>
+          </span>
+          <div class="body">
+            <h3 id="since-h" data-since-title>What's grown since your last visit</h3>
+            <p data-since-text>First time tending here? Here's what the watchers have been up to lately.</p>
+            <ul class="changed-list" aria-label="Recent changes">
+              <li>🌸 +320 new members</li>
+              <li class="peach">💧 Go-Bags fund at 97%</li>
+              <li class="sky">📡 1,900 homes newly covered</li>
+            </ul>
+          </div>
+          <div class="streak" aria-label="Your visit streak">
+            <div class="n" data-streak-n>1</div>
+            <div class="l" data-streak-l>visit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================== COLLECTIVE IMPACT -->
+    <section class="section" aria-labelledby="impact-h" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Tended together</p>
+          <h2 id="impact-h">What 48,200 neighbors have grown</h2>
+          <p>Every alert sent, every go-bag packed, every dollar matched — it all started with one person watering one cause.</p>
+        </div>
+        <div class="stats" aria-label="Collective impact">
+          <div class="stat">
+            <div class="ic" aria-hidden="true">🌿</div>
+            <div class="num" data-countup data-to="2.1" data-prefix="$" data-suffix="M">$2.1M</div>
+            <div class="lbl">raised together</div>
+          </div>
+          <div class="stat">
+            <div class="ic" aria-hidden="true">🌼</div>
+            <div class="num" data-countup data-to="14">14</div>
+            <div class="lbl">fundraisers blooming</div>
+          </div>
+          <div class="stat">
+            <div class="ic" aria-hidden="true">🏡</div>
+            <div class="num" data-countup data-to="50000" data-format="comma">50,000</div>
+            <div class="lbl">residents reached</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================== FEATURED FUNDRAISERS -->
+    <section class="section" aria-labelledby="fund-h" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Causes in bloom right now</p>
+          <h2 id="fund-h">Featured &amp; active fundraisers</h2>
+          <p>The watchers are tending these three together. Tap in to help one grow.</p>
+        </div>
+
+        <div class="funds">
+          <!-- 1 — feature, cross-links to fundraiser.html -->
+          <article class="fund feature">
+            <a class="fund-link" href="./fundraiser.html"
+               data-track="fundraiser_card_click" data-prop-fundraiser="alerts" aria-label="Open Real-Time Alerts for Wildfire Safety fundraiser">
+              <div class="fund-art">
+                <svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="fa1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e2f4e6"/><stop offset="1" stop-color="#9bd9ac"/></linearGradient></defs>
+                  <rect width="400" height="130" fill="url(#fa1)"/>
+                  <circle cx="320" cy="44" r="50" fill="#fff" opacity=".35"/>
+                  <path d="M200 70 q-30-40 0-58 q30 18 0 58z" fill="#3da967" opacity=".5"/>
+                  <g stroke="#2c8a52" stroke-width="3" fill="none" opacity=".55">
+                    <circle cx="80" cy="70" r="16"/><circle cx="80" cy="70" r="28"/><circle cx="80" cy="70" r="40"/></g>
+                </svg>
+                <span class="fund-tag"><span class="pulse" aria-hidden="true"></span>Active</span>
+              </div>
+              <div class="fund-body">
+                <h3>Real-Time Alerts for Wildfire Safety</h3>
+                <p style="color:var(--ink-soft);font-family:var(--font-sub);font-weight:600;font-size:var(--fs-300)">
+                  A heat-sensor network + volunteer watch corps that buys residents life-saving minutes.</p>
+                <div class="progress">
+                  <div class="bar"><i style="--p:75%"></i></div>
+                  <div class="fund-meta" style="margin-top:var(--sp-3)">
+                    <span><b>$112,340</b> of $150,000</span>
+                    <span>75%</span>
+                  </div>
+                </div>
+                <div class="fund-foot">
+                  <span>2,847 donors</span>
+                  <span class="grow-link">Help it bloom
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+            </a>
+            <div class="donate-row">
+              <button class="btn btn-peach btn-sm" type="button"
+                data-track="cta_donate_click" data-prop-location="community-featured">Donate 🌱</button>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="fund">
+            <div class="fund-art">
+              <svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="fa2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffeede"/><stop offset="1" stop-color="#ffbf94"/></linearGradient></defs>
+                <rect width="400" height="130" fill="url(#fa2)"/>
+                <path d="M0 110 q100-50 200 0 t200 0" stroke="#f5803d" stroke-width="3" fill="none" opacity=".4"/>
+                <rect x="160" y="44" width="80" height="60" rx="10" fill="#fff" opacity=".5"/>
+                <path d="M170 44 q30-22 60 0" stroke="#f5803d" stroke-width="4" fill="none"/>
+              </svg>
+              <span class="fund-tag"><span class="pulse" aria-hidden="true"></span>Active</span>
+            </div>
+            <div class="fund-body">
+              <h3>Evacuation Go-Bags for 500 Families</h3>
+              <div class="progress">
+                <div class="bar peach"><i style="--p:97%"></i></div>
+                <div class="fund-meta" style="margin-top:var(--sp-3)">
+                  <span><b>$38,900</b> of $40,000</span>
+                  <span>97%</span>
+                </div>
+              </div>
+              <div class="fund-foot"><span>1,210 donors</span><span style="color:var(--peach-500);font-weight:800">Almost there 🌷</span></div>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="fund">
+            <div class="fund-art">
+              <svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="fa3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e3f2fb"/><stop offset="1" stop-color="#8fcbef"/></linearGradient></defs>
+                <rect width="400" height="130" fill="url(#fa3)"/>
+                <path d="M150 100V60l50-30 50 30v40z" fill="#fff" opacity=".55"/>
+                <path d="M140 64l60-36 60 36" stroke="#2f8fc9" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <circle cx="320" cy="38" r="9" fill="#ffe39a"/>
+              </svg>
+              <span class="fund-tag funded">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round"/></svg>Funded</span>
+            </div>
+            <div class="fund-body">
+              <h3>Rebuild the Vasquez Family Home</h3>
+              <div class="progress">
+                <div class="bar sky"><i style="--p:100%"></i></div>
+                <div class="fund-meta" style="margin-top:var(--sp-3)">
+                  <span><b>$87,200</b> of $85,000</span>
+                  <span>103%</span>
+                </div>
+              </div>
+              <div class="fund-foot"><span>940 donors</span><span style="color:var(--sky-500);font-weight:800">Fully grown 🌳</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================== LEADERBOARD + EVENTS -->
+    <section class="section" aria-labelledby="board-h" style="padding-top:0">
+      <div class="wrap grid-2">
+
+        <!-- Leaderboard -->
+        <div class="board">
+          <h2 id="board-h">Top contributors this month 🌟</h2>
+          <p class="sub">The neighbors doing the most watering — actions logged this month.</p>
+          <ol class="ranks">
+            <!-- 1 — Janahan → profile.html -->
+            <li>
+              <a class="rank gold" href="./profile.html"
+                 data-track="nav_internal" data-prop-to="profile" aria-label="Open Janahan Sivanesan's profile">
+                <span class="pos" aria-hidden="true">1</span>
+                <span class="face" style="background:var(--grad-cta)" aria-hidden="true">JS</span>
+                <span class="who">
+                  <span class="nm">Janahan S. <span class="lead">Lead</span></span>
+                  <span class="sub2">Community organizer</span>
+                </span>
+                <span class="actions">14 <span>actions</span></span>
+              </a>
+            </li>
+            <li>
+              <div class="rank silver">
+                <span class="pos" aria-hidden="true">2</span>
+                <span class="face" style="background:var(--grad-peach)" aria-hidden="true">MG</span>
+                <span class="who">
+                  <span class="nm">Maria G.</span>
+                  <span class="sub2">Neighborhood watcher</span>
+                </span>
+                <span class="actions">11 <span>actions</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="rank bronze">
+                <span class="pos" aria-hidden="true">3</span>
+                <span class="face" style="background:var(--grad-sky)" aria-hidden="true">OF</span>
+                <span class="who">
+                  <span class="nm">The Okafor Family</span>
+                  <span class="sub2">Monthly matchers</span>
+                </span>
+                <span class="actions">9 <span>actions</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="rank">
+                <span class="pos" aria-hidden="true">4</span>
+                <span class="face" style="background:linear-gradient(135deg,var(--bloom-violet),#a17fff)" aria-hidden="true">DT</span>
+                <span class="who">
+                  <span class="nm">Dev T.</span>
+                  <span class="sub2">Sensor volunteer</span>
+                </span>
+                <span class="actions">8 <span>actions</span></span>
+              </div>
+            </li>
+            <li>
+              <div class="rank">
+                <span class="pos" aria-hidden="true">5</span>
+                <span class="face" style="background:linear-gradient(135deg,#ffe39a,#f5b53d)" aria-hidden="true">SR</span>
+                <span class="who">
+                  <span class="nm">Sonoma Rotary</span>
+                  <span class="sub2">Match partner</span>
+                </span>
+                <span class="actions">7 <span>actions</span></span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Events -->
+        <div class="events">
+          <h2 id="events-h">Upcoming events</h2>
+          <p class="sub">Tend the garden in person — RSVP to save your spot.</p>
+          <div class="event-list">
+            <article class="event">
+              <div class="cal" aria-hidden="true"><div class="mo">Jun</div><div class="dy">14</div></div>
+              <div class="info">
+                <h3>Evacuation Drill</h3>
+                <p>Sat Jun 14 · 9:00 AM · Glen Ellen ridge</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" type="button"
+                data-track="event_rsvp_click" data-prop-event="drill">RSVP</button>
+            </article>
+            <article class="event">
+              <div class="cal" aria-hidden="true"><div class="mo">Jun</div><div class="dy">21</div></div>
+              <div class="info">
+                <h3>Volunteer Watch Training</h3>
+                <p>Sat Jun 21 · 10:00 AM · Santa Rosa firehouse</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" type="button"
+                data-track="event_rsvp_click" data-prop-event="training">RSVP</button>
+            </article>
+            <article class="event">
+              <div class="cal" aria-hidden="true"><div class="mo">Jun</div><div class="dy">28</div></div>
+              <div class="info">
+                <h3>Community Town Hall</h3>
+                <p>Sat Jun 28 · 6:00 PM · Sonoma Veterans Hall</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" type="button"
+                data-track="event_rsvp_click" data-prop-event="townhall">RSVP</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================== DISCUSSION WALL + MODERATORS -->
+    <section class="section" aria-labelledby="wall-h" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Fresh from the garden</p>
+          <h2 id="wall-h">On the community wall</h2>
+          <p>Real-time intel, wins, and resources — straight from the watchers.</p>
+        </div>
+
+        <div class="wall">
+          <!-- Posts + composer -->
+          <div>
+            <div class="posts">
+              <article class="post">
+                <span class="face" style="background:var(--grad-sky)" aria-hidden="true">LP</span>
+                <div class="pbody">
+                  <div class="phead"><span class="nm">Lin P.</span><time>3h ago</time></div>
+                  <p class="ptext">Spotted smoke near Calistoga, reported to Cal Fire — all clear ✅. Nice work, everyone watching the north ridge.</p>
+                </div>
+              </article>
+              <article class="post">
+                <span class="face" style="background:var(--grad-cta)" aria-hidden="true">JS</span>
+                <div class="pbody">
+                  <div class="phead">
+                    <span class="nm"><a href="./profile.html" data-track="nav_internal" data-prop-to="profile">Janahan S.</a></span>
+                    <time>1d ago</time>
+                  </div>
+                  <p class="ptext">New sensors live on Glen Ellen ridge 🎉 — that's 1,900 more homes covered. Thank you to everyone who funded the batch.</p>
+                </div>
+              </article>
+              <article class="post">
+                <span class="face" style="background:var(--grad-peach)" aria-hidden="true">SR</span>
+                <div class="pbody">
+                  <div class="phead"><span class="nm">Sam R.</span><time>2d ago</time></div>
+                  <p class="ptext">Go-bag checklist PDF is in the files now — please share it with anyone on your street who hasn't packed one yet. 🎒</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Composer -->
+            <div class="composer" style="margin-top:var(--sp-4)">
+              <h3>Plant a note for the community</h3>
+              <label class="sr-only" for="post-field">Write a post</label>
+              <textarea class="field" id="post-field" placeholder="Share an update, a sighting, or a thank-you…"></textarea>
+              <div class="crow">
+                <span class="hint">Be kind. Be specific. Help it grow. 🌱</span>
+                <button class="btn btn-primary btn-sm" type="button"
+                  data-track="comment_post_click">Post to wall</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Moderators -->
+          <aside class="mods" aria-labelledby="mods-h">
+            <h2 id="mods-h">Organizers &amp; moderators</h2>
+            <p class="sub">The volunteers keeping this garden healthy.</p>
+            <div class="mod-list">
+              <a class="mod" href="./profile.html"
+                 data-track="nav_internal" data-prop-to="profile" aria-label="Open Janahan Sivanesan's profile">
+                <span class="face" style="background:var(--grad-cta)" aria-hidden="true">JS</span>
+                <span class="who">
+                  <span class="nm">Janahan Sivanesan</span>
+                  <span class="role lead">Lead organizer</span>
+                </span>
+              </a>
+              <div class="mod">
+                <span class="face" style="background:var(--grad-peach)" aria-hidden="true">MG</span>
+                <span class="who"><span class="nm">Maria Guzman</span><span class="role">Moderator · North county</span></span>
+              </div>
+              <div class="mod">
+                <span class="face" style="background:var(--grad-sky)" aria-hidden="true">DT</span>
+                <span class="who"><span class="nm">Dev Tanaka</span><span class="role">Moderator · Sensor ops</span></span>
+              </div>
+              <div class="mod">
+                <span class="face" style="background:linear-gradient(135deg,var(--bloom-violet),#a17fff)" aria-hidden="true">LP</span>
+                <span class="who"><span class="nm">Lin Park</span><span class="role">Moderator · Field intel</span></span>
+              </div>
+              <div class="mod">
+                <span class="face" style="background:linear-gradient(135deg,#ffe39a,#f5b53d)" aria-hidden="true">SR</span>
+                <span class="who"><span class="nm">Sam Reyes</span><span class="role">Moderator · Resources</span></span>
+              </div>
+            </div>
+
+            <div style="margin-top:var(--sp-5)">
+              <button class="btn btn-ghost btn-sm" type="button"
+                data-track="follow_organizer_click" data-prop-who="janahan">Follow the organizers</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================== SHARE / STICKERS + JOIN -->
+    <section class="section" aria-labelledby="join-h" style="padding-top:0">
+      <div class="wrap">
+        <div class="badges" style="margin-bottom:var(--sp-7)" aria-label="Community milestone stickers">
+          <span class="sticker">
+            <span class="disc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3l2 5 5 .4-3.8 3.3L16.5 17 12 14l-4.5 3 1.3-5.3L5 8.4 10 8z" fill="#fff"/></svg></span>
+            48k Strong
+          </span>
+          <span class="sticker">
+            <span class="disc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 18l4-7 3 4 3-6 4 9" stroke="#fff" stroke-width="2.2" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            6 Counties Covered
+          </span>
+          <span class="sticker">
+            <span class="disc"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21C7 17 4 13 4 9a4 4 0 018-1 4 4 0 018 1c0 4-3 8-8 12z" fill="#fff"/></svg></span>
+            $2.1M Tended Together
+          </span>
+        </div>
+
+        <div class="join-band">
+          <p class="eyebrow" style="color:#eaffe8">Your seat in the garden is open</p>
+          <h2 id="join-h">Join 48,200 neighbors keeping each other safe</h2>
+          <p>Members get real-time alerts, evacuation resources, and a streak that grows every time you
+            show up. The garden grows faster when you tend it — come back and watch.</p>
+          <div class="actions">
+            <button class="btn btn-on-cta" type="button"
+              data-track="community_join_click" data-prop-community="watch-duty">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              Join the watchers
+            </button>
+            <a class="btn btn-ghost-cta" href="./fundraiser.html"
+              data-track="cta_donate_click" data-prop-location="community-band">
+              Donate to a featured cause</a>
+            <button class="btn btn-ghost-cta" type="button"
+              data-track="share_click" data-prop-channel="copy">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8.7 13.3l6.6 3.8M15.3 6.9l-6.6 3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="18" cy="5.5" r="2.6" stroke="currentColor" stroke-width="2"/>
+                <circle cx="6" cy="12" r="2.6" stroke="currentColor" stroke-width="2"/>
+                <circle cx="18" cy="18.5" r="2.6" stroke="currentColor" stroke-width="2"/></svg>
+              Share the garden
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================== SHARED FOOTER -->
+  <footer class="site-footer">
+    <svg class="footer-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40 C240 4 480 4 720 28 C960 52 1200 52 1440 20 L1440 0 L0 0 Z" fill="var(--paper)"/>
+    </svg>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../index.html" aria-label="GoFundMe Bloom — home">
+            <svg class="leaf" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+              <path d="M13 24C13 14 6 11 3 5c8-1 16 2 16 12 0 4-3 7-6 7z" fill="#2c8a52"/>
+              <circle cx="20" cy="5" r="2.4" fill="#ffbf94"/>
+            </svg>
+            <span>Go<b style="color:var(--sage-600)">Fund</b>Me</span>
+          </a>
+          <p>Causes grow when communities tend them. Plant a little kindness — and come back to watch it bloom.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Grow</h4>
+          <a href="./fundraiser.html" data-track="nav_internal" data-prop-to="fundraiser">Start a fundraiser</a>
+          <a href="../../index.html" data-track="nav_internal" data-prop-to="discover">Discover causes</a>
+          <a href="./community.html" data-track="nav_internal" data-prop-to="community">Find a community</a>
+        </div>
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <a href="../../index.html">How it works</a>
+          <a href="../../index.html">Giving Guarantee</a>
+          <a href="../../index.html">Help center</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="../../index.html">About</a>
+          <a href="../../index.html">Careers</a>
+          <a href="../../index.html">Press</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 GoFundMe Bloom — a reimagining prototype.</span>
+        <span>Made with 🌱 for communities that show up.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- progressive enhancement: count-ups, scroll reveal of bars, repeat-visit hook -->
+  <script>
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Repeat-visit "what changed since your last visit" + streak hook */
+    try{
+      var KEY='gfme_bloom_visits';
+      var LAST='gfme_bloom_lastvisit';
+      var now = Date.now();
+      var prev = parseInt(localStorage.getItem(LAST)||'0',10);
+      var n = parseInt(localStorage.getItem(KEY)||'0',10) + 1;
+      localStorage.setItem(KEY, String(n));
+      localStorage.setItem(LAST, String(now));
+
+      /* garden water line */
+      var line = document.querySelector('[data-visit-line]');
+      if(line && n>1){
+        var stage = ['','sprouting','budding','flowering','in full bloom'][Math.min(n-1,4)];
+        line.textContent = '🌸 Welcome back (visit '+n+') — your garden is '+stage+'. Tend it again soon.';
+      }
+
+      /* streak counter */
+      var sn = document.querySelector('[data-streak-n]');
+      var sl = document.querySelector('[data-streak-l]');
+      if(sn){ sn.textContent = String(n); }
+      if(sl){ sl.textContent = (n===1?'visit':'visits'); }
+
+      /* "what changed" band copy */
+      var sTitle = document.querySelector('[data-since-title]');
+      var sText  = document.querySelector('[data-since-text]');
+      if(n>1 && sText){
+        var days = prev ? Math.max(0, Math.round((now-prev)/86400000)) : 0;
+        var when = days<=0 ? 'since earlier today' : (days===1 ? 'since yesterday' : 'in the '+days+' days since you visited');
+        if(sTitle) sTitle.textContent = 'Welcome back — here’s what grew';
+        sText.textContent = 'The garden kept growing '+when+'. You’re on visit '+n+' — keep the streak alive.';
+      }
+    }catch(e){}
+
+    if(reduce) return;
+
+    /* Count-up on view */
+    function fmt(v, el){
+      var pre = el.getAttribute('data-prefix')||'';
+      var suf = el.getAttribute('data-suffix')||'';
+      if(el.getAttribute('data-format')==='comma'){
+        return pre + Math.round(v).toLocaleString('en-US') + suf;
+      }
+      if(suf==='M') return pre + v.toFixed(1) + suf;
+      return pre + Math.round(v) + suf;
+    }
+    function countUp(el){
+      var to = parseFloat(el.getAttribute('data-to'));
+      var dur=1200, t0=null;
+      function step(ts){
+        if(!t0) t0=ts;
+        var p=Math.min((ts-t0)/dur,1);
+        var e=1-Math.pow(1-p,3);
+        el.textContent = fmt(to*e, el);
+        if(p<1) requestAnimationFrame(step);
+        else el.textContent = fmt(to, el);
+      }
+      requestAnimationFrame(step);
+    }
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          if(en.target.hasAttribute('data-countup')) countUp(en.target);
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:.4});
+    document.querySelectorAll('[data-countup]').forEach(function(el){ io.observe(el); });
+
+    /* bars: start at 0, fill when scrolled into view */
+    var bars = document.querySelectorAll('.bar > i');
+    bars.forEach(function(i){ i.dataset.p = i.style.getPropertyValue('--p'); i.style.setProperty('--p','0%'); });
+    var barIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var i = en.target;
+          requestAnimationFrame(function(){ i.style.setProperty('--p', i.dataset.p); });
+          barIo.unobserve(i);
+        }
+      });
+    }, {threshold:.6});
+    bars.forEach(function(i){ barIo.observe(i); });
+
+    /* mobile nav toggle (simple, accessible) */
+    var tgl = document.querySelector('.nav-toggle');
+    var nav = document.querySelector('.main-nav');
+    if(tgl && nav){
+      tgl.addEventListener('click', function(){
+        var open = nav.style.display==='flex';
+        nav.style.display = open ? '' : 'flex';
+        nav.style.position='absolute'; nav.style.top='62px'; nav.style.right='20px';
+        nav.style.flexDirection='column'; nav.style.background='#fff';
+        nav.style.padding='10px'; nav.style.borderRadius='18px'; nav.style.boxShadow='var(--sh-lg)';
+        tgl.setAttribute('aria-expanded', String(!open));
+      });
+    }
+  })();
+  </script>
+
+  <script src="../../assets/proto.js" defer></script>
+  <script src="bloom.js" defer></script>
+</body>
+</html>

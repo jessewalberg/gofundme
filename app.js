@@ -1,23 +1,30 @@
 /* =============================================================================
- * bloom.js — interaction layer for the Bloom (05) direction
+ * app.js — interaction layer for GoFundMe Bloom
  * -----------------------------------------------------------------------------
- * Framework-free, included by all three Bloom pages alongside proto.js.
- * Makes the prototype's buttons actually work:
+ * Framework-free, included by every page alongside analytics.js.
+ * Makes the product's buttons actually work:
  *   • Donate flow   — tiers + custom + one-time/monthly, impact translation,
  *                     success state with petal confetti + optimistic progress,
  *                     and a fresh entry in the donations feed.
  *   • Share sheet   — clipboard copy + real X/Facebook/WhatsApp/Email intents.
  *   • Toggles       — follow / join / subscribe / RSVP, persisted in
- *                     localStorage so state carries across the 3 pages.
+ *                     localStorage so state carries across pages.
  *   • Wall composer — posts a new note to the community wall.
+ *   • Mobile nav    — toggles the header nav sheet on small screens.
+ *   • Return hook   — a "welcome back" nudge for repeat visitors.
  *
  * Behaviour is wired by delegating on the same data-track attributes the
- * analytics layer already uses; proto.js still records every event.
+ * analytics layer already uses; analytics.js still records every event.
  * ========================================================================== */
 (function () {
   'use strict';
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Pure, unit-tested domain logic lives in core.js; alias the bits we use here.
+  var C = window.BloomCore;
+  var fmtMoney = C.fmtMoney, impactFor = C.impactFor, esc = C.escapeHtml, TIERS = C.TIERS;
+
   var SHARE_URL = 'https://gofundme.com/f/realtime-alerts-wildfire-safety';
   var SHARE_TEXT = 'Help put a wildfire early-warning system in 50,000 hands 🌱 — Real-Time Alerts for Wildfire Safety';
 
@@ -32,13 +39,11 @@
     return fallback;
   }
   function track(name, props) { if (window.GFME && window.GFME.track) window.GFME.track(name, props || {}); }
-  function fmtMoney(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function assertText(el, text) { // re-assert briefly so an in-flight count-up can't overwrite us
     if (!el) return;
     el.textContent = text;
     var n = 0, iv = setInterval(function () { el.textContent = text; if (++n > 24) clearInterval(iv); }, 60);
   }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var CHECK = '<svg class="bx-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ---------------------------------------------------------------- toast */
@@ -112,19 +117,6 @@
   }
 
   /* --------------------------------------------------------- donate flow */
-  var TIERS = [
-    { amt: 25, emo: '🔔', imp: "one family's alert subscription for a year" },
-    { amt: 50, emo: '🎒', imp: 'a stocked evacuation go-bag' },
-    { amt: 100, emo: '📡', imp: 'one sensor node on the network', popular: true },
-    { amt: 250, emo: '🧑‍🚒', imp: 'train & equip a volunteer watcher' },
-    { amt: 500, emo: '🏡', imp: 'protect a whole cul-de-sac' }
-  ];
-  function impactFor(amt) {
-    for (var i = 0; i < TIERS.length; i++) if (TIERS[i].amt === amt) return TIERS[i].emo + ' ' + TIERS[i].imp;
-    if (amt >= 1000) return '🌳 a whole season of coverage for a neighborhood';
-    return '🌻 every dollar grows the garden — thank you';
-  }
-
   function openDonate(presetTier) {
     var sel = 100, freq = 'once';
     if (presetTier && presetTier !== 'custom') { var p = parseInt(presetTier, 10); if (!isNaN(p)) sel = p; }
@@ -219,9 +211,10 @@
   function updateRaise(amount) {
     var raisedEl = document.querySelector('#money-h [data-countup]');
     if (!raisedEl) return null; // not the fundraiser page
-    fundraiserRaised += amount; fundraiserDonors += 1;
-    var pct = Math.min(100, fundraiserRaised / GOAL * 100);
-    var pctR = Math.round(pct);
+    fundraiserDonors += 1;
+    var prog = C.donationProgress(fundraiserRaised, amount, GOAL);
+    fundraiserRaised = prog.raised;
+    var pct = prog.pct, pctR = prog.pctRounded;
     assertText(raisedEl, fmtMoney(fundraiserRaised));
 
     var goalEl = document.querySelector('.money .goal');
@@ -252,16 +245,7 @@
   }
 
   /* ---------------------------------------------------------- share sheet */
-  function shareIntent(channel) {
-    var u = encodeURIComponent(SHARE_URL), t = encodeURIComponent(SHARE_TEXT);
-    var map = {
-      x: 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u,
-      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u,
-      whatsapp: 'https://wa.me/?text=' + t + '%20' + u,
-      email: 'mailto:?subject=' + encodeURIComponent('A cause worth tending 🌱') + '&body=' + t + '%0A%0A' + u
-    };
-    return map[channel];
-  }
+  function shareIntent(channel) { return C.shareIntent(channel, SHARE_URL, SHARE_TEXT); }
   function channelName(c) { return { x: 'X', facebook: 'Facebook', whatsapp: 'WhatsApp', email: 'Email', copy: 'link' }[c] || c; }
   function openIntent(channel) {
     var url = shareIntent(channel); if (!url) return;
@@ -419,6 +403,42 @@
     });
     // reflect persisted toggle state on load
     Object.keys(state).forEach(function (key) { if (state[key]) toggleButtons(key).forEach(function (b) { applyVisual(b, true); }); });
+    wireMobileNav();
+    greetReturning();
+  }
+
+  /* --------------------------------------------------------- mobile nav */
+  function wireMobileNav() {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.querySelector('.main-nav');
+    if (!toggle || !nav) return;
+    if (!nav.id) nav.id = 'main-nav';
+    toggle.setAttribute('aria-controls', nav.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !e.target.closest('.main-nav') && !e.target.closest('.nav-toggle')) setOpen(false);
+    });
+  }
+
+  /* ------------------------------------------ "welcome back" return hook */
+  function greetReturning() {
+    try {
+      if (sessionStorage.getItem('gfme_greeted')) return;
+      var v = window.GFME && window.GFME.visits && window.GFME.visits();
+      if (v && v.count > 1) {
+        sessionStorage.setItem('gfme_greeted', '1');
+        setTimeout(function () {
+          toast('<span class="emo">🌷</span> Welcome back — your garden kept growing while you were away.');
+        }, 1000);
+      }
+    } catch (e) { /* storage unavailable */ }
   }
 
   load();

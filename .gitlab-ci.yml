@@ -8,6 +8,8 @@ pages:
     - mkdir -p public
     - cp -r index.html assets directions docs public/
     - echo "Published $(find public -name '*.html' | wc -l) HTML pages."
+  publish: public
+  pages: true
   artifacts:
     paths:
       - public

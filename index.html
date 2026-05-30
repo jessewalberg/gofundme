@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reimagining GoFundMe — 15-page concept showroom</title>
+<meta name="description" content="Five design directions × three pages (Profile, Fundraiser, Community) reimagining GoFundMe as a destination you return to.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=optional" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f; --bg-2:#101019; --panel:#14141f; --line:rgba(255,255,255,.10);
+    --ink:#f4f4f8; --muted:#a7a7b8; --faint:#6f6f82;
+    --accent:#ff7a4d; --accent-2:#9b87f5; --accent-3:#4ade80;
+    --r:18px; --maxw:1200px;
+    --step-0:clamp(.92rem,.9rem + .2vw,1rem);
+    --step-1:clamp(1.1rem,1rem + .5vw,1.3rem);
+    --step-3:clamp(1.8rem,1.4rem + 2vw,2.6rem);
+    --step-5:clamp(2.8rem,1.8rem + 5vw,5.2rem);
+    --sp:clamp(1rem,.6rem + 2vw,2rem);
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 700px at 80% -10%, rgba(155,135,245,.14), transparent 60%),
+      radial-gradient(1000px 600px at 0% 10%, rgba(255,122,77,.10), transparent 55%),
+      var(--bg);
+    color:var(--ink); font-family:var(--sans); font-size:var(--step-0); line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--sp)}
+  .kicker{font:700 .72rem/1 var(--mono); letter-spacing:.28em; text-transform:uppercase; color:var(--accent)}
+
+  /* top bar */
+  header.top{position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+    background:linear-gradient(to bottom, rgba(10,10,15,.85), rgba(10,10,15,.4));
+    border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex; align-items:center; gap:1rem; height:62px}
+  .brand{display:flex; align-items:center; gap:.6rem; font-weight:800; letter-spacing:-.02em}
+  .brand .mk{display:inline-grid; place-items:center; width:30px; height:30px; border-radius:9px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#0a0a0f; font-weight:800}
+  .brand small{font:600 .66rem/1 var(--mono); letter-spacing:.2em; color:var(--faint); text-transform:uppercase}
+  .top nav{margin-left:auto; display:flex; gap:.4rem; flex-wrap:wrap}
+  .top nav a{font-weight:600; color:var(--muted); text-decoration:none; padding:.45rem .7rem; border-radius:999px}
+  .top nav a:hover{color:var(--ink); background:rgba(255,255,255,.06)}
+
+  /* hero */
+  .hero{padding:clamp(3rem,2rem + 7vw,7rem) 0 clamp(2rem,1rem + 4vw,4rem)}
+  .hero h1{font:800 var(--step-5)/1.02 var(--serif); letter-spacing:-.025em; max-width:18ch; margin:.8rem 0 0}
+  .hero h1 em{font-style:italic; color:transparent; background:linear-gradient(120deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text; background-clip:text}
+  .hero p.lede{font-size:var(--step-1); color:var(--muted); max-width:60ch; margin-top:1.4rem}
+  .statstrip{display:flex; gap:clamp(1rem,4vw,3rem); flex-wrap:wrap; margin-top:2.4rem; padding-top:2rem; border-top:1px solid var(--line)}
+  .statstrip div{min-width:120px}
+  .statstrip b{display:block; font:800 clamp(1.6rem,1rem + 2.4vw,2.6rem)/1 var(--serif)}
+  .statstrip span{color:var(--faint); font-size:.85rem; letter-spacing:.02em}
+
+  /* how to */
+  .howto{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:2.4rem 0}
+  .howto div{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:1.1rem 1.2rem}
+  .howto h4{font-size:.78rem; letter-spacing:.04em; color:var(--accent-2); text-transform:uppercase; margin-bottom:.4rem}
+  .howto p{color:var(--muted); font-size:.9rem}
+
+  section{padding:clamp(2rem,1rem + 4vw,4rem) 0}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.6rem}
+  .sec-head h2{font:800 var(--step-3)/1.05 var(--serif); letter-spacing:-.02em}
+  .sec-head p{color:var(--muted); max-width:46ch}
+
+  /* matrix */
+  .matrix-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:var(--r); background:var(--bg-2)}
+  .matrix{width:100%; min-width:760px; border-collapse:separate; border-spacing:0}
+  .matrix th,.matrix td{padding:0; text-align:left; border-bottom:1px solid var(--line)}
+  .matrix thead th{padding:1rem 1.2rem; font:700 .72rem/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--faint); border-bottom:1px solid var(--line)}
+  .matrix tbody tr:last-child td{border-bottom:0}
+  .dirhead{padding:1.1rem 1.2rem; width:30%; vertical-align:middle; border-right:1px solid var(--line)}
+  .dirhead .poster{width:100%; height:64px; border-radius:10px; margin-bottom:.7rem; position:relative; overflow:hidden; display:flex; align-items:flex-end; padding:.5rem .6rem}
+  .dirhead .poster span{font:800 .7rem/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; mix-blend-mode:difference; color:#fff}
+  .dirhead h3{font:800 1.1rem/1.1 var(--serif); display:flex; align-items:center; gap:.5rem}
+  .dirhead .num{font:700 .7rem/1 var(--mono); color:var(--faint)}
+  .dirhead p{color:var(--muted); font-size:.82rem; margin-top:.25rem}
+  .cell a{display:flex; flex-direction:column; gap:.25rem; padding:1.1rem 1.2rem; min-height:100%; text-decoration:none;
+    border-right:1px solid var(--line); transition:background .15s, transform .15s}
+  .cell:last-child a{border-right:0}
+  .cell a:hover{background:rgba(155,135,245,.12)}
+  .cell a strong{font-weight:700}
+  .cell a span{color:var(--faint); font-size:.78rem}
+  .cell a .go{margin-top:.3rem; font:700 .72rem/1 var(--mono); color:var(--accent); opacity:0; transform:translateX(-4px); transition:.15s}
+  .cell a:hover .go{opacity:1; transform:none}
+
+  /* direction cards */
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:1.2rem}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; display:flex; flex-direction:column}
+  .card .top-poster{height:120px; position:relative; display:flex; align-items:flex-end; padding:1rem}
+  .card .top-poster .tag{font:800 .72rem/1 var(--mono); letter-spacing:.2em; text-transform:uppercase; color:#fff; mix-blend-mode:difference}
+  .card .body{padding:1.2rem 1.3rem 1.4rem; display:flex; flex-direction:column; gap:.7rem; flex:1}
+  .card h3{font:800 1.35rem/1.05 var(--serif); display:flex; align-items:baseline; gap:.5rem}
+  .card h3 .n{font:700 .8rem/1 var(--mono); color:var(--faint)}
+  .card .pov{color:var(--ink); font-weight:600}
+  .card .desc{color:var(--muted); font-size:.9rem}
+  .card .swatches{display:flex; gap:.4rem; margin-top:.2rem}
+  .card .swatches i{width:22px; height:22px; border-radius:6px; border:1px solid rgba(255,255,255,.15)}
+  .card .otb{font-size:.82rem; color:var(--faint)}
+  .card .otb b{color:var(--accent-2)}
+  .card .links{display:flex; gap:.5rem; margin-top:auto; padding-top:.4rem}
+  .card .links a{flex:1; text-align:center; text-decoration:none; font-weight:700; font-size:.85rem; padding:.6rem .4rem;
+    border-radius:10px; background:rgba(255,255,255,.06); border:1px solid var(--line); transition:.15s}
+  .card .links a:hover{background:var(--accent-2); color:#0a0a0f; border-color:transparent}
+
+  /* posters per direction */
+  .p01{background:radial-gradient(120% 120% at 80% 10%, #ff7a4d, #ff3d6e 45%, #14060a 100%)}
+  .p02{background:radial-gradient(120% 140% at 20% 10%, #5eead4, #818cf8 40%, #0b1030 100%)}
+  .p03{background:linear-gradient(120deg,#efe6d6, #e7d8bf 35%, #b23a2a)}
+  .p04{background:linear-gradient(135deg,#1f2937, #0f172a); position:relative}
+  .p04::after{content:""; position:absolute; inset:0; background:
+    linear-gradient(90deg,transparent 49%, rgba(74,222,128,.4) 50%, transparent 51%),
+    linear-gradient(0deg,transparent 49%, rgba(96,165,250,.35) 50%, transparent 51%);
+    background-size:28px 28px; opacity:.5}
+  .p05{background:linear-gradient(120deg,#bbf7d0, #bae6fd 40%, #fecdd3 100%)}
+  .p03 span,.p05 span{color:#1a1a1a !important; mix-blend-mode:normal !important}
+  .p05 .tag,.p03 .tag{color:#1a1a1a !important; mix-blend-mode:normal !important}
+
+  /* docs / metrics */
+  .docs{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem}
+  .doc{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:1.3rem; text-decoration:none; display:block; transition:.15s}
+  .doc:hover{border-color:var(--accent-2); transform:translateY(-2px)}
+  .doc h4{font-size:1.05rem; margin-bottom:.35rem}
+  .doc p{color:var(--muted); font-size:.88rem}
+  .doc .arr{color:var(--accent); font:700 .8rem/1 var(--mono); margin-top:.6rem; display:inline-block}
+
+  .metrics{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:1.4rem 1.5rem; margin-top:1rem}
+  .metrics h4{margin-bottom:.6rem}
+  .metrics ul{list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.5rem 1.5rem}
+  .metrics li{color:var(--muted); font-size:.88rem; padding-left:1.1rem; position:relative}
+  .metrics li::before{content:"▸"; position:absolute; left:0; color:var(--accent)}
+  .metrics code{font:600 .82rem/1 var(--mono); color:var(--accent-3); background:rgba(74,222,128,.08); padding:.1rem .35rem; border-radius:5px}
+
+  footer{border-top:1px solid var(--line); margin-top:2rem; padding:2.4rem 0 4rem; color:var(--faint); font-size:.85rem}
+  footer .wrap{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+
+  @media (max-width:560px){ .top nav a:not(.cta){display:none} }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" style="text-decoration:none">
+      <span class="mk">G</span>
+      <span>GoFundMe <small>Concept Studio</small></span>
+    </a>
+    <nav>
+      <a href="#matrix">Compare</a>
+      <a href="#directions">Directions</a>
+      <a href="#docs">Strategy &amp; metrics</a>
+      <a class="cta" href="directions/01-momentum/fundraiser.html" style="background:var(--accent);color:#0a0a0f">Open a demo →</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Reimagining the fundraiser · profile · community</p>
+      <h1>15 ways to make giving a place you <em>return to</em>.</h1>
+      <p class="lede">One real story — a Sonoma County wildfire-safety effort — told five ways across the three
+        pages that matter: the organizer's <strong>Profile</strong>, the <strong>Fundraiser</strong>, and the
+        <strong>Community</strong> behind it. Each direction is a different bet on what turns a one-time donation
+        into repeat visits and meaningful action. Click any cell to explore; use the navigator in the bottom-left
+        of every page to hop between pages and compare directions.</p>
+      <div class="statstrip">
+        <div><b>5</b><span>design directions</span></div>
+        <div><b>3</b><span>tied-together pages</span></div>
+        <div><b>15</b><span>clickable prototypes</span></div>
+        <div><b>1</b><span>shared story &amp; data</span></div>
+      </div>
+      <div class="howto">
+        <div><h4>Compare by page</h4><p>Read a column top-to-bottom in the matrix to see all five takes on the same page.</p></div>
+        <div><h4>Compare by direction</h4><p>Read a row to see how one design language handles profile → fundraiser → community.</p></div>
+        <div><h4>It's instrumented</h4><p>Every meaningful action fires a tracked event. Pop the live event log from the bottom-left navigator.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="matrix">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The compare matrix</h2>
+        <p>Rows are design directions. Columns are the three pages. Every cell is a live prototype.</p>
+      </div>
+      <div class="matrix-scroll">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Direction</th>
+              <th>Profile</th>
+              <th>Fundraiser</th>
+              <th>Community</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"><!-- injected --></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="directions">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The five directions</h2>
+        <p>Each is built to be recognizable in three seconds — and to make a different emotional case for coming back.</p>
+      </div>
+      <div class="cards" id="cards"><!-- injected --></div>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Strategy &amp; instrumentation</h2>
+        <p>The thinking behind the pixels: UX research, the "design through Claude" playbook, and the metrics plan.</p>
+      </div>
+      <div class="docs">
+        <a class="doc" href="docs/design-strategy.md">
+          <h4>📐 Design strategy</h4>
+          <p>UX/UI research synthesis, the Claude design-prompting playbook, the five directions' rationale, the metrics plan, and the tradeoffs we made.</p>
+          <span class="arr">Read the brief →</span>
+        </a>
+        <a class="doc" href="docs/build-spec.md">
+          <h4>🧱 Build spec</h4>
+          <p>The single source of truth: canonical content, the cross-link contract, the instrumentation taxonomy, and per-direction design briefs.</p>
+          <span class="arr">Read the spec →</span>
+        </a>
+      </div>
+      <div class="metrics">
+        <h4>What we capture &amp; why</h4>
+        <p style="color:var(--muted); margin-bottom:.9rem; font-size:.9rem">Two outcomes drive everything: <strong>repeat visits</strong> and <strong>meaningful actions</strong> (donate, share, follow). Every page emits these events via <code>data-track</code> attributes, captured by the shared <code>proto.js</code> logger.</p>
+        <ul>
+          <li><code>page_view</code> + <code>return_visit</code> — repeat-visit cohorts</li>
+          <li><code>cta_donate_click</code> / <code>donation_tier_select</code> — donate funnel</li>
+          <li><code>share_click</code> — virality loop, by channel</li>
+          <li><code>follow_organizer_click</code> / <code>community_join_click</code> — the return-engine</li>
+          <li><code>scroll_depth</code> / <code>time_on_page</code> — story engagement</li>
+          <li><code>nav_internal</code> — how the three pages feed each other</li>
+          <li><code>event_rsvp_click</code> — future-dated reasons to come back</li>
+          <li><code>update_subscribe_click</code> — opt-in re-engagement</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>GoFundMe Concept Studio — a prototype exploration. Not affiliated; for design evaluation only.</span>
+    <span>Static HTML · no build step · file://-clickable · instrumented</span>
+  </div>
+</footer>
+
+<script>
+  // Showroom data — single source for the matrix + cards.
+  var DIRS = [
+    { id:'01', slug:'01-momentum', name:'Momentum', poster:'p01', tag:'Velocity',
+      pov:'“Generosity has velocity.”',
+      desc:'A live, broadcast-style destination — an animated momentum meter and a streaming donation ticker make the fundraiser feel alive in real time.',
+      otb:'Treats a fundraiser like a <b>live event broadcast</b>.',
+      swatches:['#ff7a4d','#ff3d6e','#0a0a0f','#f7f3ec'] },
+    { id:'02', slug:'02-constellation', name:'Constellation', poster:'p02', tag:'Network',
+      pov:'“Every gift connects people into a constellation.”',
+      desc:'Premium dark. Supporters appear as a living node network; impact spreads as ripples on a map. Generosity rendered as data-art.',
+      otb:'Community as <b>visible data-art</b> — you see your connection.',
+      swatches:['#5eead4','#818cf8','#0b1030','#e9e9ff'] },
+    { id:'03', slug:'03-hearth', name:'Hearth', poster:'p03', tag:'Story',
+      pov:'“Trust through story.”',
+      desc:'An award-winning longform feature, not a sales page: drop caps, pull quotes, sidenotes, a reading-progress bar, and a sticky give-rail that follows the reader.',
+      otb:'A fundraiser as <b>magazine journalism</b>.',
+      swatches:['#efe6d6','#1a1a1a','#b23a2a','#e7d8bf'] },
+    { id:'04', slug:'04-mission-control', name:'Mission Control', poster:'p04', tag:'Transparency',
+      pov:'“See exactly where every dollar goes.”',
+      desc:'A radical-transparency impact dashboard — bento grid, fund-allocation chart, milestone tracker, and achievement badges that gamify follow and donate.',
+      otb:'Giving as an <b>accountable operating system</b>.',
+      swatches:['#0f172a','#4ade80','#fbbf24','#60a5fa'] },
+    { id:'05', slug:'05-bloom', name:'Bloom', poster:'p05', tag:'Growth',
+      pov:'“Causes grow when communities tend them.”',
+      desc:'Optimistic and organic: blob shapes, soft gradients, and a “growth garden” that visibly grows — with a gentle “come back to see it bloom” return hook.',
+      otb:'A <b>return ritual</b>: come back to water what you grew.',
+      swatches:['#bbf7d0','#bae6fd','#fecdd3','#86efac'] },
+  ];
+  var PAGES = [
+    { id:'profile', file:'profile.html', label:'Profile', sub:'Janahan · organizer' },
+    { id:'fundraiser', file:'fundraiser.html', label:'Fundraiser', sub:'Real-Time Wildfire Alerts' },
+    { id:'community', file:'community.html', label:'Community', sub:'Watch Duty · 48.2k' },
+  ];
+
+  // ---- tiny showroom instrumentation (entry-point analytics) ----
+  function track(name, props){
+    var e = { event:name, ts:new Date().toISOString(), props:props||{} };
+    try{ var s=JSON.parse(localStorage.getItem('gfme_events')||'[]'); s.push(e); localStorage.setItem('gfme_events', JSON.stringify(s.slice(-200))); }catch(x){}
+    console.log('%c⊙ showroom %c'+name, 'color:#9b87f5;font-weight:700','color:inherit', e.props);
+  }
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest('[data-track]'); if(!a) return;
+    track(a.getAttribute('data-track'), { to: a.getAttribute('data-prop-to')||'' });
+  });
+
+  // ---- render matrix ----
+  var mb = document.getElementById('matrix-body');
+  DIRS.forEach(function(d){
+    var tr = document.createElement('tr');
+    var head = '<td class="dirhead">'
+      + '<div class="poster '+d.poster+'"><span>'+d.tag+'</span></div>'
+      + '<h3><span class="num">'+d.id+'</span> '+d.name+'</h3>'
+      + '<p>'+d.pov+'</p></td>';
+    var cells = PAGES.map(function(p){
+      var href = 'directions/'+d.slug+'/'+p.file;
+      return '<td class="cell"><a href="'+href+'" data-track="showroom_open_page" data-prop-to="'+d.id+'/'+p.id+'">'
+        + '<strong>'+p.label+'</strong><span>'+p.sub+'</span><span class="go">Open →</span></a></td>';
+    }).join('');
+    tr.innerHTML = head + cells;
+    mb.appendChild(tr);
+  });
+
+  // ---- render cards ----
+  var cards = document.getElementById('cards');
+  DIRS.forEach(function(d){
+    var sw = d.swatches.map(function(c){ return '<i style="background:'+c+'"></i>'; }).join('');
+    var links = PAGES.map(function(p){
+      return '<a href="directions/'+d.slug+'/'+p.file+'" data-track="showroom_open_page" data-prop-to="'+d.id+'/'+p.id+'">'+p.label+'</a>';
+    }).join('');
+    var el = document.createElement('article');
+    el.className = 'card';
+    el.innerHTML =
+      '<div class="top-poster '+d.poster+'"><span class="tag">'+d.tag+'</span></div>'
+      + '<div class="body">'
+      +   '<h3><span class="n">'+d.id+'</span> '+d.name+'</h3>'
+      +   '<p class="pov">'+d.pov+'</p>'
+      +   '<p class="desc">'+d.desc+'</p>'
+      +   '<div class="swatches">'+sw+'</div>'
+      +   '<p class="otb">Outside-the-box: '+d.otb+'</p>'
+      +   '<div class="links">'+links+'</div>'
+      + '</div>';
+    cards.appendChild(el);
+  });
+
+  track('showroom_view', {});
+</script>
+</body>
+</html>
